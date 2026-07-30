@@ -16,8 +16,6 @@ import {
   Clock,
   BarChart2,
   Download,
-  Sparkles,
-  Bot,
   RefreshCw,
   Zap,
   DollarSign,
@@ -170,7 +168,7 @@ export function SalesMockup() {
           return (
             <button
               key={pay.id}
-              onClick={() => setActivePayment(pay.id as any)}
+              onClick={() => setActivePayment(pay.id as "card" | "cash" | "mpesa")}
               className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-xs font-medium transition-all ${
                 activePayment === pay.id
                   ? "border-[color:var(--primary)] bg-[color:var(--primary)]/10 text-[color:var(--primary)] shadow-xs"
@@ -439,7 +437,7 @@ export function PaymentsMockup() {
 
       <div className="grid grid-cols-2 gap-3 mb-3">
         <div className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface-muted)] p-3 text-xs">
-          <span className="text-[color:var(--muted-foreground)]">Today's Transactions</span>
+          <span className="text-[color:var(--muted-foreground)]">Today&apos;s Transactions</span>
           <p className="text-lg font-bold text-[color:var(--foreground)]">148 Cleared</p>
         </div>
         <div className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface-muted)] p-3 text-xs">
@@ -466,7 +464,7 @@ export function CloudSyncMockup() {
           </div>
         </div>
         <span className="text-xs font-bold text-sky-600 bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/20 flex items-center gap-1">
-          <Lock size={12} /> Bank Grade
+          <Lock size={12} /> Secure Access
         </span>
       </div>
 

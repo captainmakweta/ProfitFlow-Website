@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { footerNavigation, legalNavigation } from "@/constants/navigation";
+import { externalLinks } from "@/config/external-links";
+import { WebAppLink } from "@/components/ui/web-app-link";
 
 export function SiteFooter() {
   return (
@@ -8,16 +10,21 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr]">
           <div>
-            <div className="flex items-center mb-4">
-              <Link href="/" className="inline-block py-1">
+            <div className="mb-5 flex items-center">
+              <Link
+                href="/"
+                aria-label="ProfitFlow home"
+                className="inline-flex rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950"
+              >
                 <Image
-                  src="/assets/logo/profitflow-logo-horizontal.png"
+                  src="/assets/logo/profitflow-logo-horizontal.png?v=46f0a6e4"
                   alt="ProfitFlow logo"
-                  width={165}
-                  height={44}
+                  width={185}
+                  height={78}
                   priority={false}
-                  sizes="165px"
-                  className="h-auto w-[150px] sm:w-[165px] object-contain transition-opacity hover:opacity-90"
+                  sizes="(min-width: 640px) 185px, 170px"
+                  unoptimized
+                  className="h-auto w-[170px] object-contain sm:w-[185px]"
                 />
               </Link>
             </div>
@@ -34,9 +41,13 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-3 text-sm">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="transition hover:text-white">
-                      {link.label}
-                    </Link>
+                    {link.href === externalLinks.webApp ? (
+                      <WebAppLink className="transition hover:text-white">{link.label}</WebAppLink>
+                    ) : (
+                      <Link href={link.href} className="transition hover:text-white">
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

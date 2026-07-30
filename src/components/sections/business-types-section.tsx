@@ -76,7 +76,7 @@ export function BusinessTypesSection() {
             variants={prefersReducedMotion ? {} : itemVariants}
             className="mt-4 text-lg text-[color:var(--muted-foreground)]"
           >
-            Whether you're a small shop or large enterprise, ProfitFlow adapts to your needs.
+            Whether you&apos;re a small shop or large enterprise, ProfitFlow adapts to your needs.
           </motion.p>
         </motion.div>
 

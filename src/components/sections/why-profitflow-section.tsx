@@ -10,11 +10,13 @@ import {
   ShieldCheck,
   TrendingUp,
   Smartphone,
-  ArrowRight,
+  Play,
+  Rocket,
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { externalLinks } from "@/config/external-links";
 
 interface ComparisonRow {
   feature: string;
@@ -246,7 +248,7 @@ export function WhyProfitFlowSection() {
           </h2>
 
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-[color:var(--muted-foreground)] max-w-2xl mx-auto">
-            Thousands of business owners still rely on spreadsheets, notebooks, or outdated POS systems. ProfitFlow brings everything together into one secure, modern platform.
+            Many business owners still rely on spreadsheets, notebooks, or disconnected systems. ProfitFlow brings everyday operations together in one modern platform.
           </p>
         </motion.div>
 
@@ -359,7 +361,7 @@ export function WhyProfitFlowSection() {
             </thead>
 
             <tbody className="divide-y divide-slate-100 text-sm">
-              {comparisonRows.map((row, idx) => (
+              {comparisonRows.map((row) => (
                 <tr
                   key={row.feature}
                   className="hover:bg-indigo-50/40 transition-colors duration-150 group"
@@ -474,15 +476,16 @@ export function WhyProfitFlowSection() {
               Ready to modernize your business?
             </h3>
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Join thousands of ambitious business owners operating smarter, faster, and with complete financial clarity using ProfitFlow.
+              Bring sales, stock, customers, expenses, and reports into one clearer operating workflow with ProfitFlow.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row justify-center items-center">
-              <Button href="/pricing" className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
+              <Button href={externalLinks.webApp} variant="inverse" className="min-h-12 min-w-[180px]">
+                <Rocket size={17} className="mr-2" aria-hidden="true" />
                 Start Free Trial
-                <ArrowRight size={16} className="ml-2" />
               </Button>
-              <Button href="/features" variant="secondary" className="min-w-[180px] border-slate-700 bg-slate-800/80 text-white hover:border-slate-500 hover:text-white">
+              <Button href="/features" variant="inverseOutline" className="min-h-12 min-w-[180px]">
+                <Play size={17} className="mr-2" aria-hidden="true" />
                 Explore Features
               </Button>
             </div>

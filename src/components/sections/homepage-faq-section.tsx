@@ -10,11 +10,11 @@ import {
   FileText,
   MessageCircle,
   ArrowRight,
-  Sparkles,
   LifeBuoy,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { externalLinks } from "@/config/external-links";
 
 interface FaqItem {
   id: string;
@@ -46,7 +46,7 @@ const allFaqs: FaqItem[] = [
   {
     id: "data-secure",
     question: "Is my business data secure?",
-    answer: "Absolutely. All business records, sales receipts, and financial metrics are protected with bank-grade 256-bit encryption, strict tenant data isolation, and continuous cloud backups.",
+    answer: "ProfitFlow uses cloud infrastructure and access controls to help protect business information. No online service can guarantee absolute security, so users should also protect their credentials and devices.",
   },
   {
     id: "add-employees",
@@ -76,7 +76,7 @@ const allFaqs: FaqItem[] = [
   {
     id: "auto-backup",
     question: "Does ProfitFlow automatically back up my data?",
-    answer: "Yes. Encrypted cloud backups run automatically in real-time, ensuring zero data loss even if your phone or computer is damaged or lost.",
+    answer: "ProfitFlow is cloud-based, so supported business records are not tied to a single phone or computer. Verified backup and recovery details will be published as the production infrastructure is finalized.",
   },
   {
     id: "export-reports",
@@ -416,7 +416,7 @@ export function HomepageFAQSection() {
                 Contact Support
                 <ArrowRight size={16} className="ml-2" />
               </Button>
-              <Button href="/pricing" variant="secondary" className="min-w-[180px] border-slate-700 bg-slate-800/80 text-white hover:border-slate-500 hover:text-white">
+              <Button href={externalLinks.webApp} variant="secondary" className="min-w-[180px] border-slate-700 bg-slate-800/80 text-white hover:border-slate-500 hover:text-white">
                 Start Free Trial
               </Button>
             </div>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { externalLinks } from "@/config/external-links";
 import {
   Sparkles,
   Clock,
@@ -55,7 +56,7 @@ const benefitCards: BenefitCard[] = [
   },
   {
     title: "Cloud Backup & Security",
-    description: "Bank-grade encrypted cloud backups ensure your business financial data is 100% secure.",
+    description: "Cloud-based storage and access controls help protect business information.",
     icon: Lock,
     gradient: "from-cyan-500 to-teal-600",
   },
@@ -81,9 +82,9 @@ const benefitCards: BenefitCard[] = [
 
 const statItems = [
   {
-    value: "99.9%",
-    label: "Data Reliability",
-    description: "Enterprise-grade uptime & SLA guarantee",
+    value: "Cloud",
+    label: "Business Access",
+    description: "Designed for dependable access across supported devices",
     icon: ShieldCheck,
   },
   {
@@ -101,7 +102,7 @@ const statItems = [
   {
     value: "256-bit",
     label: "Fast & Secure",
-    description: "Bank-grade encryption protecting all business records",
+    description: "Practical safeguards for business records",
     icon: KeyRound,
   },
 ];
@@ -271,7 +272,7 @@ export function TrustedBusinessesSection() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row justify-center items-center">
-              <Button href="/pricing" className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
+              <Button href={externalLinks.webApp} className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
                 Start Free Trial
                 <ArrowRight size={16} className="ml-2" />
               </Button>

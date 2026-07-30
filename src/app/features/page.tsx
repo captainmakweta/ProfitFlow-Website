@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FeaturesHeroSection } from "@/components/sections/features-hero-section";
 import { FeatureCategoriesGrid } from "@/components/sections/feature-categories-grid";
 import { FeatureSection } from "@/components/sections/feature-section";
@@ -17,6 +18,24 @@ import {
   PaymentsMockup,
   CloudSyncMockup,
 } from "@/components/sections/feature-mockups";
+
+export const metadata: Metadata = {
+  title: "ProfitFlow Features | Complete Business Management",
+  description: "Explore ProfitFlow tools for inventory, sales, expenses, customers, employees, reporting, payments, and cloud operations.",
+  alternates: { canonical: "/features" },
+  openGraph: {
+    title: "ProfitFlow Features | Complete Business Management",
+    description: "Explore ProfitFlow tools for inventory, sales, expenses, customers, employees, reporting, payments, and cloud operations.",
+    url: "/features",
+    siteName: "ProfitFlow",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "ProfitFlow Features | Complete Business Management",
+    description: "Explore ProfitFlow tools for modern business operations.",
+  },
+};
 
 export default function FeaturesPage() {
   return (
@@ -149,7 +168,7 @@ export default function FeaturesPage() {
           "Split-tender payments across multiple payment modes",
           "Instant settlement & low transaction fees",
           "Automated payment reconciliation with accounting",
-          "PCI-DSS compliant bank-level security",
+          "Secure payment workflows with access controls",
         ]}
         imagePosition="left"
         accentColor="from-[#8b5cf6]"

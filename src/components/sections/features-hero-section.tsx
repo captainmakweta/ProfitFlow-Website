@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, TrendingUp, Zap, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { externalLinks } from "@/config/external-links";
 
 export function FeaturesHeroSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -71,7 +72,7 @@ export function FeaturesHeroSection() {
             variants={prefersReducedMotion ? {} : itemVariants}
             className="mt-10 flex flex-col gap-4 sm:flex-row items-center justify-center"
           >
-            <Button href="/pricing" className="min-w-[190px] h-12 text-base font-semibold shadow-md">
+            <Button href={externalLinks.webApp} className="min-w-[190px] h-12 text-base font-semibold shadow-md">
               Start Free Trial
             </Button>
             <Button href="/contact" variant="secondary" className="min-w-[190px] h-12 text-base font-semibold">
@@ -86,7 +87,7 @@ export function FeaturesHeroSection() {
             className="mt-12 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-[color:var(--muted-foreground)] font-medium"
           >
             <span className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-[color:var(--success)]" /> 30-Day Free Trial
+              <CheckCircle2 size={16} className="text-[color:var(--success)]" /> 14-Day Free Trial
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle2 size={16} className="text-[color:var(--success)]" /> No Credit Card Required
@@ -138,7 +139,7 @@ export function FeaturesHeroSection() {
                 <ShieldCheck size={16} className="text-[color:var(--success)]" />
               </div>
               <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">100% Uptime</p>
-              <span className="text-[11px] font-semibold text-[color:var(--success)]">Bank-Grade Encryption</span>
+              <span className="text-[11px] font-semibold text-[color:var(--success)]">Secure cloud access</span>
             </div>
           </div>
         </motion.div>

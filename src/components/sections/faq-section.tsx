@@ -19,7 +19,7 @@ const faqs = [
   {
     question: "How secure is my data?",
     answer:
-      "ProfitFlow uses bank-level security with end-to-end encryption, automatic cloud backups, and disaster recovery. We comply with international data protection standards and security certifications.",
+      "ProfitFlow is designed around authenticated access, encrypted web connections, careful permissions, and secure development practices. Specific production controls are documented on our Security page as they are verified.",
   },
   {
     question: "Can I manage multiple branches?",

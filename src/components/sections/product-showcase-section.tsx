@@ -51,7 +51,7 @@ const modules: ModuleData[] = [
     name: "Inventory",
     badge: "Real-Time Sync",
     tagline: "Multi-location stock tracking & automated reorder alerts",
-    description: "Manage thousands of SKUs across warehouses and store branches. Track stock levels, barcode scanning, and automated reorder points.",
+    description: "Manage products across warehouses and store branches. Track stock levels, barcode scanning, and reorder points.",
     icon: Package,
     primaryImage: "/assets/screenshots/inventory.png",
     secondaryImage: "/assets/screenshots/inventory products.png",
@@ -282,7 +282,6 @@ export function ProductShowcaseSection() {
                     alt={`${activeModule.name} secondary view`}
                     fill
                     sizes="320px"
-                    priority
                     className="object-contain object-top"
                   />
                 </div>
@@ -336,7 +335,6 @@ export function ProductShowcaseSection() {
                             alt={`${activeModule.name} ProfitFlow screenshot`}
                             fill
                             sizes="(max-width: 1024px) 380px, 420px"
-                            priority
                             className="object-contain object-top transition-transform duration-500 group-hover/img:scale-[1.02]"
                           />
                         </div>
@@ -423,7 +421,6 @@ export function ProductShowcaseSection() {
                     alt={`${activeModule.name} Mobile screenshot`}
                     fill
                     sizes="(max-width: 1280px) 240px, 270px"
-                    priority
                     className="object-contain object-top"
                   />
                 </div>
@@ -464,7 +461,6 @@ export function ProductShowcaseSection() {
                     alt={`${activeMobileModule.name} ProfitFlow app screenshot`}
                     fill
                     sizes="340px"
-                    priority
                     className="object-contain object-top"
                   />
                 </motion.div>

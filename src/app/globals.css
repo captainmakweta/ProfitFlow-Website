@@ -15,10 +15,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
@@ -30,4 +32,96 @@ body {
 ::selection {
   background: rgba(91, 91, 214, 0.2);
   color: #111827;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(button, [role="button"]):not(:disabled) {
+  cursor: pointer;
+}
+
+:where(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body > header,
+  body > footer,
+  .legal-page > header nav,
+  .legal-sidebar,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .legal-page,
+  .legal-page > div,
+  #legal-content {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .legal-page > header {
+    padding: 0 0 12mm !important;
+    border: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .legal-page > header p,
+  .legal-page > header span {
+    color: #475569 !important;
+  }
+
+  .legal-section {
+    break-inside: avoid;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 7mm 0 0 !important;
+  }
+
+  .legal-section mark {
+    background: transparent !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
 }

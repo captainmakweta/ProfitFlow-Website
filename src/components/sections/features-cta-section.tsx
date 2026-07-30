@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { externalLinks } from "@/config/external-links";
 
 export function FeaturesCTASection() {
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -65,7 +66,7 @@ export function FeaturesCTASection() {
             variants={prefersReducedMotion ? {} : itemVariants}
             className="mt-6 text-lg leading-8 text-white/90"
           >
-            Join thousands of successful business owners using ProfitFlow. Start your free trial today and experience the difference.
+            Bring your daily business operations into one connected workspace. Start your free trial today.
           </motion.p>
 
           <motion.div
@@ -73,7 +74,7 @@ export function FeaturesCTASection() {
             className="mt-10 flex flex-col gap-4 sm:flex-row items-center justify-center"
           >
             <Button
-              href="/pricing"
+              href={externalLinks.webApp}
               className="min-w-[200px] bg-white text-[color:var(--primary)] hover:bg-white/90"
             >
               Start Free Trial
@@ -91,7 +92,7 @@ export function FeaturesCTASection() {
             variants={prefersReducedMotion ? {} : itemVariants}
             className="mt-8 text-sm text-white/80"
           >
-            No credit card required. Full access to all features for 30 days.
+            No credit card required. Full access to all features during your 14-day free trial.
           </motion.p>
         </motion.div>
       </div>

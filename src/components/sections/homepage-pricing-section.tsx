@@ -8,14 +8,13 @@ import {
   ArrowRight,
   HelpCircle,
   ChevronDown,
-  ShieldCheck,
-  Zap,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { externalLinks } from "@/config/external-links";
 
 interface PricingPlan {
   id: string;
@@ -105,7 +104,7 @@ const pricingPlans: PricingPlan[] = [
       "Multi-device sync",
       "Offline register support",
       "Encrypted cloud backups",
-      "VIP 24/7 dedicated support",
+      "Priority support",
     ],
   },
 ];
@@ -131,7 +130,7 @@ const faqItems = [
   },
   {
     question: "Is my data safe?",
-    answer: "Yes. All your business records, sales receipts, and inventory logs are stored securely using bank-grade 256-bit encryption with continuous cloud backups.",
+    answer: "ProfitFlow uses cloud infrastructure and access controls to help protect business records. No online service can guarantee absolute security, so users should also protect their credentials and devices.",
   },
   {
     question: "Can I upgrade later?",
@@ -260,7 +259,7 @@ export function HomepagePricingSection() {
                 {/* Plan Button */}
                 <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
                   <Button
-                    href="/pricing"
+                    href={externalLinks.webApp}
                     variant={isPopular ? "primary" : "secondary"}
                     className={`w-full text-xs font-bold ${
                       isPopular
@@ -318,7 +317,7 @@ export function HomepagePricingSection() {
                 </div>
 
                 <div className="mt-8">
-                  <Button href="/pricing" className="w-full">
+                  <Button href={externalLinks.webApp} className="w-full">
                     {activeMobilePlan.buttonText}
                   </Button>
                 </div>
@@ -470,7 +469,7 @@ export function HomepagePricingSection() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row justify-center items-center">
-              <Button href="/pricing" className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
+              <Button href={externalLinks.webApp} className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
                 Start Free Trial
                 <ArrowRight size={16} className="ml-2" />
               </Button>

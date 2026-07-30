@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { externalLinks } from "@/config/external-links";
 import { motion } from "framer-motion";
 import {
   Sparkles,
@@ -11,7 +12,6 @@ import {
   Lock,
   RefreshCw,
   Users,
-  CheckCircle2,
   Package,
   ShoppingCart,
   Truck,
@@ -24,7 +24,6 @@ import {
   Lightbulb,
   Smartphone,
   Server,
-  Layers,
   Building2,
   Globe,
 } from "lucide-react";
@@ -40,7 +39,7 @@ const valuesData = [
   },
   {
     title: "Reliability",
-    description: "Ensuring 99.9% uptime, zero data loss, and offline availability.",
+    description: "Building dependable access, careful data handling, and resilient business workflows.",
     icon: ShieldCheck,
     accent: "from-indigo-500 to-purple-600",
   },
@@ -52,7 +51,7 @@ const valuesData = [
   },
   {
     title: "Security",
-    description: "Protecting business metrics with bank-grade 256-bit encryption.",
+    description: "Practical safeguards for business data and account access.",
     icon: Lock,
     accent: "from-cyan-500 to-blue-600",
   },
@@ -154,7 +153,7 @@ export function AboutContentSection() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <Button href="/pricing" className="px-6 py-3 font-bold">
+                <Button href={externalLinks.webApp} className="px-6 py-3 font-bold">
                   Start Free Trial
                 </Button>
                 <Button href="/contact" variant="secondary" className="px-6 py-3 font-semibold">
@@ -473,7 +472,7 @@ export function AboutContentSection() {
               Start your 14-day free trial today. No credit card required.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row justify-center items-center">
-              <Button href="/pricing" className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
+              <Button href={externalLinks.webApp} className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
                 Start Free Trial
                 <ArrowRight size={16} className="ml-2" />
               </Button>

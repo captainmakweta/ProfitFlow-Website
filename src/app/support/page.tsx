@@ -1,11 +1,32 @@
+import type { Metadata } from "next";
+import { SupportHome } from "@/components/support/support-home";
+
+export const metadata: Metadata = {
+  title: "ProfitFlow Help Center | Support and Guides",
+  description: "Find ProfitFlow setup guides, feature documentation, troubleshooting help, billing support, and answers to common questions.",
+  alternates: { canonical: "/support" },
+  openGraph: {
+    title: "ProfitFlow Help Center | Support and Guides",
+    description: "Find ProfitFlow setup guides, feature documentation, troubleshooting help, billing support, and answers to common questions.",
+    url: "/support",
+    type: "website",
+    siteName: "ProfitFlow",
+  },
+  twitter: {
+    card: "summary",
+    title: "ProfitFlow Help Center | Support and Guides",
+    description: "Find ProfitFlow setup guides, feature documentation, troubleshooting help, billing support, and answers to common questions.",
+  },
+};
+
 export default function SupportPage() {
-  return (
-    <div className="mx-auto flex min-h-[60vh] max-w-5xl items-center justify-center px-4 py-24">
-      <div className="max-w-2xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#5B5BD6]">Support</p>
-        <h1 className="mt-4 text-4xl font-semibold text-slate-950">Support portal placeholder</h1>
-        <p className="mt-4 text-lg text-slate-600">The customer support experience will be introduced after the core site foundation is in place.</p>
-      </div>
-    </div>
-  );
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://profitflow.co.tz/" },
+      { "@type": "ListItem", position: 2, name: "Support", item: "https://profitflow.co.tz/support" },
+    ],
+  };
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} /><SupportHome /></>;
 }

@@ -10,7 +10,6 @@ import {
   Users2,
   BarChart3,
   LineChart,
-  Zap,
   MapPin,
   Cloud,
   Wifi,
@@ -135,7 +134,7 @@ export function FeatureCategoriesGrid() {
           variants={prefersReducedMotion ? {} : containerVariants}
           className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {features.map((feature, index) => {
+          {features.map((feature) => {
             const Icon = feature.icon;
             return (
               <motion.div

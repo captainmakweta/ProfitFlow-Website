@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { externalLinks } from "@/config/external-links";
 import {
   ShieldCheck,
   Lock,
@@ -13,7 +14,6 @@ import {
   ShieldAlert,
   Zap,
   CheckCircle2,
-  Sparkles,
   ArrowRight,
   Smartphone,
   Server,
@@ -321,7 +321,7 @@ export function TrustSecuritySection() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row justify-center items-center">
-              <Button href="/pricing" className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
+              <Button href={externalLinks.webApp} className="min-w-[180px] bg-[color:var(--primary)] text-white hover:bg-[color:var(--primary)]/90 shadow-lg shadow-indigo-500/30">
                 Start Free Trial
                 <ArrowRight size={16} className="ml-2" />
               </Button>

@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Sparkles,
-  ShieldCheck,
   Calendar,
   CheckCircle2,
   TrendingUp,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { externalLinks } from "@/config/external-links";
 
 const trustItems = [
   "No Credit Card Required",
@@ -146,7 +146,7 @@ export function HomepageConversionCTASection() {
               className="w-full sm:w-auto"
             >
               <Button
-                href="/pricing"
+                href={externalLinks.webApp}
                 className="group relative w-full sm:w-auto min-w-[220px] rounded-full bg-gradient-to-r from-[color:var(--primary)] via-indigo-600 to-[color:var(--accent)] px-8 py-4 text-base font-bold text-white shadow-xl shadow-indigo-600/35 hover:shadow-2xl hover:shadow-indigo-500/50 transition-all duration-300"
               >
                 <span>Start 14-Day Free Trial</span>

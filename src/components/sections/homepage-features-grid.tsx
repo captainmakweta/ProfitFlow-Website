@@ -61,7 +61,7 @@ const homeFeatures = [
     icon: CloudCheck,
     title: "Cloud Backup",
     description: "Automatic encrypted cloud backups, multi-device synchronization, and zero-data-loss offline storage.",
-    badge: "Bank-Grade",
+    badge: "Protected",
   },
 ];
 

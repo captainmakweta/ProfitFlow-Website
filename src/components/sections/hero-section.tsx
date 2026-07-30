@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, BarChart3, Play, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { externalLinks } from "@/config/external-links";
 
 const trustIndicators = ["Real-time visibility", "Inventory control", "Payments & reports"];
 const stats = [
@@ -45,7 +46,7 @@ export function HeroSection() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/pricing" className="min-w-[180px]">
+              <Button href={externalLinks.webApp} className="min-w-[180px]">
                 Start Free Trial
               </Button>
               <Button href="/contact" variant="secondary" className="min-w-[180px]">
