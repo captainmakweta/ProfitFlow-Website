@@ -1,0 +1,16 @@
+
+> profitflow-website@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.12 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.100:3000
+✓ Ready in 1086ms
+
+ GET / 200 in 1664ms (next.js: 494ms, application-code: 1170ms)
+ GET / 200 in 205ms (next.js: 8ms, application-code: 197ms)
+ GET /manifest.webmanifest 200 in 108ms (next.js: 84ms, application-code: 24ms)
+ GET / 200 in 328ms (next.js: 11ms, application-code: 317ms)
+ GET /manifest.webmanifest 200 in 16ms (next.js: 7ms, application-code: 9ms)
+ GET / 200 in 148ms (next.js: 5ms, application-code: 143ms)
+ GET /manifest.webmanifest 200 in 9ms (next.js: 3ms, application-code: 6ms)
