@@ -43,7 +43,7 @@ const floatingCards = [
   {
     title: "POS Register #1",
     value: "Active & Secure",
-    change: "256-bit Encrypted",
+    change: "Secure Access",
     icon: Lock,
     position: "top-20 right-8 lg:right-16",
     delay: 0.8,

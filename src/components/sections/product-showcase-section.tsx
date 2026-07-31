@@ -1,523 +1,416 @@
 "use client";
 
-import React, { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  LayoutDashboard,
-  Package,
-  ShoppingCart,
   BarChart3,
-  Users,
-  UserCheck,
-  Receipt,
+  Boxes,
+  Check,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
+  Cloud,
+  Gauge,
+  Lightbulb,
   Lock,
+  ReceiptText,
+  ShieldCheck,
+  ShoppingCart,
   Smartphone,
-  CheckCircle2,
+  Store,
+  Truck,
+  UserRoundCog,
+  UsersRound,
+  WalletCards,
+  Zap,
 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { externalLinks } from "@/config/external-links";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
-interface ModuleData {
+type ProductScreen = {
   id: string;
-  name: string;
-  badge: string;
-  tagline: string;
+  title: string;
   description: string;
-  icon: React.ElementType;
-  primaryImage: string;
-  secondaryImage: string;
-  phoneImage: string;
-  highlights: string[];
-}
+  image: string;
+  alt: string;
+  benefits: string[];
+};
 
-const modules: ModuleData[] = [
+const screens: ProductScreen[] = [
   {
     id: "dashboard",
-    name: "Dashboard",
-    badge: "Live Telemetry",
-    tagline: "Real-time business performance & key operational metrics",
-    description: "Get a 360-degree real-time overview of daily sales, profit margins, active registers, and low-stock alerts in one unified view.",
-    icon: LayoutDashboard,
-    primaryImage: "/assets/screenshots/dashboard.png",
-    secondaryImage: "/assets/screenshots/reports view.png",
-    phoneImage: "/assets/screenshots/dashboard.png",
-    highlights: ["Live revenue telemetry", "Instant low-stock alerts", "Daily profit velocity"],
-  },
-  {
-    id: "inventory",
-    name: "Inventory",
-    badge: "Real-Time Sync",
-    tagline: "Multi-location stock tracking & automated reorder alerts",
-    description: "Manage products across warehouses and store branches. Track stock levels, barcode scanning, and reorder points.",
-    icon: Package,
-    primaryImage: "/assets/screenshots/inventory.png",
-    secondaryImage: "/assets/screenshots/inventory products.png",
-    phoneImage: "/assets/screenshots/inventory.png",
-    highlights: ["Multi-warehouse support", "Barcode SKU cataloging", "Batch & stock valuation"],
+    title: "Dashboard",
+    description: "Monitor business performance and important activity from a clear central view.",
+    image: "/assets/screenshots/dashboard.png",
+    alt: "ProfitFlow dashboard showing business performance cards and operational summaries",
+    benefits: ["See key activity at a glance", "Spot trends sooner", "Keep daily priorities visible"],
   },
   {
     id: "sales",
-    name: "Sales",
-    badge: "Smart POS",
-    tagline: "Fast checkout terminal, payment processing & receipting",
-    description: "Accelerate point-of-sale checkouts with digital payment integrations, split billing, customer tagging, and instant transaction syncing.",
-    icon: ShoppingCart,
-    primaryImage: "/assets/screenshots/sales.png",
-    secondaryImage: "/assets/screenshots/selling product.png",
-    phoneImage: "/assets/screenshots/sales receipts.png",
-    highlights: ["Rapid register checkout", "Digital & SMS receipts", "Multi-payment gateway"],
+    title: "Sales",
+    description: "Record sales quickly and keep each completed transaction connected to your records.",
+    image: "/assets/screenshots/sales.png",
+    alt: "ProfitFlow sales screen with transaction tools and sales records",
+    benefits: ["Faster sales workflow", "Clear payment records", "Connected stock updates"],
   },
   {
-    id: "reports",
-    name: "Reports",
-    badge: "P&L Intelligence",
-    tagline: "Comprehensive P&L, sales performance & financial analytics",
-    description: "Generate instant Profit & Loss statements, sales trend analysis, tax-ready financial exports, and register shift breakdowns.",
-    icon: BarChart3,
-    primaryImage: "/assets/screenshots/reports.png",
-    secondaryImage: "/assets/screenshots/reports view 2.png",
-    phoneImage: "/assets/screenshots/sales report.png",
-    highlights: ["Automated P&L reports", "Sales trend analytics", "Tax-ready exports"],
+    id: "inventory",
+    title: "Inventory",
+    description: "Track stock accurately across your business and understand what is available.",
+    image: "/assets/screenshots/inventory.png",
+    alt: "ProfitFlow inventory overview showing stock-management options",
+    benefits: ["Accurate stock visibility", "Organized categories", "Simpler stock control"],
+  },
+  {
+    id: "products",
+    title: "Products",
+    description: "Keep product details, prices, quantities, and barcodes organized in one catalog.",
+    image: "/assets/screenshots/inventory products.png",
+    alt: "ProfitFlow product inventory list with product details and quantities",
+    benefits: ["Central product catalog", "Consistent pricing", "Barcode-ready records"],
   },
   {
     id: "customers",
-    name: "Customers",
-    badge: "CRM & Loyalty",
-    tagline: "Detailed customer profiles, purchase history & retention",
-    description: "Build strong customer relationships with detailed purchase histories, targeted loyalty points, and automated store credit management.",
-    icon: Users,
-    primaryImage: "/assets/screenshots/customers.png",
-    secondaryImage: "/assets/screenshots/customers view.png",
-    phoneImage: "/assets/screenshots/customers.png",
-    highlights: ["Purchase history logs", "Loyalty rewards program", "Store credit tracking"],
+    title: "Customers",
+    description: "Manage customer relationships and keep useful customer records close to each sale.",
+    image: "/assets/screenshots/customers.png",
+    alt: "ProfitFlow customers screen showing customer-management tools",
+    benefits: ["Organized customer details", "Connected sales history", "Easier follow-up"],
+  },
+  {
+    id: "suppliers",
+    title: "Suppliers",
+    description: "Maintain supplier information and purchasing context for smoother stock management.",
+    image: "/assets/screenshots/suppliers.png",
+    alt: "ProfitFlow suppliers screen showing supplier records",
+    benefits: ["Central supplier directory", "Better purchasing context", "Faster record access"],
   },
   {
     id: "employees",
-    name: "Employees",
-    badge: "Team Management",
-    tagline: "Staff shift scheduling, role permissions & commission logs",
-    description: "Control staff shift attendance, assign granular role permissions per register, and calculate sales commissions accurately.",
-    icon: UserCheck,
-    primaryImage: "/assets/screenshots/employees.png",
-    secondaryImage: "/assets/screenshots/more.png",
-    phoneImage: "/assets/screenshots/employees.png",
-    highlights: ["Role-based permissions", "Register clock-in/out", "Commission calculation"],
+    title: "Employees",
+    description: "Organize employee records and support clear responsibilities across the business.",
+    image: "/assets/screenshots/employees.png",
+    alt: "ProfitFlow employees screen showing team-management records",
+    benefits: ["Structured team records", "Clearer responsibilities", "Controlled access"],
   },
   {
     id: "expenses",
-    name: "Expenses",
-    badge: "Cost Control",
-    tagline: "Categorize operational costs, vendor payouts & net cash flow",
-    description: "Log supplier payouts, utility costs, and daily petty cash expenditures. Keep operational margins healthy with real-time expense tracking.",
-    icon: Receipt,
-    primaryImage: "/assets/screenshots/expenses.png",
-    secondaryImage: "/assets/screenshots/deleted data.png",
-    phoneImage: "/assets/screenshots/expenses.png",
-    highlights: ["Vendor payout tracking", "Expense categorization", "Petty cash audit log"],
+    title: "Expenses",
+    description: "Record operating costs consistently and keep spending visible alongside sales.",
+    image: "/assets/screenshots/expenses.png",
+    alt: "ProfitFlow expenses screen showing business expense records",
+    benefits: ["Categorized expenses", "Clear cost history", "Better margin visibility"],
+  },
+  {
+    id: "reports",
+    title: "Reports",
+    description: "Turn daily business records into useful sales and performance insights.",
+    image: "/assets/screenshots/reports.png",
+    alt: "ProfitFlow reports screen with business reporting options",
+    benefits: ["Useful performance views", "Sales trend visibility", "Evidence-based decisions"],
+  },
+  {
+    id: "notifications",
+    title: "Notifications",
+    description: "Configure useful alerts so important business activity is easier to follow.",
+    image: "/assets/screenshots/settings.png",
+    alt: "ProfitFlow settings screen including notification preferences",
+    benefits: ["Configurable alerts", "Timely reminders", "Fewer missed updates"],
+  },
+  {
+    id: "targets",
+    title: "Targets",
+    description: "Set business targets and keep progress visible as your operation grows.",
+    image: "/assets/screenshots/targets.png",
+    alt: "ProfitFlow targets screen for setting and tracking business goals",
+    benefits: ["Clear business goals", "Visible progress", "Focused team direction"],
+  },
+  {
+    id: "settings",
+    title: "Settings",
+    description: "Manage profile, security, country, currency, and application preferences.",
+    image: "/assets/screenshots/settings.png",
+    alt: "ProfitFlow settings screen showing profile, security, currency, and notification controls",
+    benefits: ["Flexible preferences", "Account security controls", "Localized setup"],
   },
 ];
 
+const platformHighlights = [
+  ["Real-time Dashboard", Gauge],
+  ["Inventory Management", Boxes],
+  ["Sales Tracking", ShoppingCart],
+  ["Customer Management", UsersRound],
+  ["Supplier Management", Truck],
+  ["Employee Management", UserRoundCog],
+  ["Invoices", ReceiptText],
+  ["Installment Tracking", WalletCards],
+  ["Reports", BarChart3],
+  ["Cloud Synchronization", Cloud],
+  ["Secure Authentication", ShieldCheck],
+  ["Business Insights", Lightbulb],
+] as const;
+
+const trustPoints = [
+  ["Easy to use", Check],
+  ["Works on Android and Web", Smartphone],
+  ["Cloud synchronization", Cloud],
+  ["Secure authentication", Lock],
+  ["Fast performance", Zap],
+  ["Designed for growing businesses", Store],
+] as const;
+
 export function ProductShowcaseSection() {
-  const [activeModuleId, setActiveModuleId] = useState<string>("dashboard");
-  const [mobileIndex, setMobileIndex] = useState<number>(0);
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStart = useRef<number | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const active = screens[activeIndex];
 
-  const activeModule = modules.find((m) => m.id === activeModuleId) || modules[0];
+  const goTo = useCallback((index: number) => {
+    setActiveIndex((index + screens.length) % screens.length);
+  }, []);
+  const previous = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
+  const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
 
-  const handleNextMobile = () => {
-    setMobileIndex((prev) => (prev + 1) % modules.length);
-  };
-
-  const handlePrevMobile = () => {
-    setMobileIndex((prev) => (prev - 1 + modules.length) % modules.length);
-  };
-
-  const activeMobileModule = modules[mobileIndex];
+  useEffect(() => {
+    if (paused || reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % screens.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [paused, reducedMotion]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f8faff] via-white to-[#f1f5f9] py-20 sm:py-28 lg:py-36 border-b border-[color:var(--border)]">
-      {/* Blue & Indigo Soft Radial Background Accents */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[10%] left-[5%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_at_center,rgba(91,91,214,0.15),transparent_70%)] blur-3xl" />
-        <div className="absolute bottom-[15%] right-[5%] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.12),transparent_70%)] blur-3xl" />
-        <div className="absolute top-[40%] left-[35%] h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.1),transparent_70%)] blur-3xl" />
+    <section
+      aria-labelledby="product-experience-heading"
+      className="relative overflow-hidden border-y border-[color:var(--border)] bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 py-20 sm:py-28 lg:py-32"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-32 top-32 h-96 w-96 rounded-full bg-indigo-300/20 blur-3xl" />
+        <div className="absolute -right-32 top-1/3 h-[30rem] w-[30rem] rounded-full bg-violet-300/15 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      <div className="relative mx-auto max-w-[var(--container-xl)] px-4 sm:px-6 lg:px-8">
+        <motion.header
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto max-w-3xl text-center"
+          viewport={{ once: true, amount: 0.4 }}
+          className="mx-auto max-w-4xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--primary)]/20 bg-[color:var(--primary)]/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[color:var(--primary)] shadow-xs backdrop-blur-md">
-            <Sparkles size={16} className="animate-pulse text-[color:var(--primary)]" />
+          <p className="text-xs font-bold uppercase tracking-[.22em] text-[color:var(--primary)]">Product Experience</p>
+          <h2 id="product-experience-heading" className="mt-4 text-4xl font-extrabold tracking-[-.04em] sm:text-5xl lg:text-6xl">
             See ProfitFlow in Action
-          </div>
-
-          <h2 className="mt-5 text-3xl font-extrabold tracking-[-0.03em] text-[color:var(--foreground)] sm:text-4xl lg:text-5xl font-display leading-[1.15]">
-            Beautiful software built for modern businesses.
           </h2>
-
-          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[color:var(--muted-foreground)] max-w-2xl mx-auto">
-            Explore the real ProfitFlow experience—from inventory management and sales to reports and employee management.
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-[color:var(--muted-foreground)] sm:text-lg">
+            Discover how ProfitFlow helps you manage sales, inventory, customers, suppliers,
+            employees, reports, invoices and business growth from one powerful platform.
           </p>
-        </motion.div>
+        </motion.header>
 
-        {/* Module Selection Navigation Tabs */}
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex justify-center"
+        <div
+          className="mt-12 lg:mt-16"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="ProfitFlow product screens"
+          tabIndex={0}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") { event.preventDefault(); previous(); }
+            if (event.key === "ArrowRight") { event.preventDefault(); next(); }
+            if (event.key === "Home") { event.preventDefault(); goTo(0); }
+            if (event.key === "End") { event.preventDefault(); goTo(screens.length - 1); }
+          }}
+          onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
+          onTouchEnd={(event) => {
+            if (touchStart.current === null) return;
+            const distance = event.changedTouches[0].clientX - touchStart.current;
+            if (Math.abs(distance) > 45) {
+              if (distance > 0) previous();
+              else next();
+            }
+            touchStart.current = null;
+          }}
         >
-          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 sm:p-2 shadow-lg shadow-indigo-950/5 backdrop-blur-xl max-w-full overflow-x-auto scrollbar-none">
-            {modules.map((mod) => {
-              const Icon = mod.icon;
-              const isActive = mod.id === activeModuleId;
-              return (
-                <button
-                  key={mod.id}
-                  onClick={() => {
-                    setActiveModuleId(mod.id);
-                    const idx = modules.findIndex((m) => m.id === mod.id);
-                    if (idx !== -1) setMobileIndex(idx);
-                  }}
-                  className={`relative flex items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                    isActive
-                      ? "text-white shadow-md shadow-indigo-500/25"
-                      : "text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] hover:bg-slate-100/70"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeModuleTab"
-                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[color:var(--primary)] to-[color:var(--accent)]"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10 flex items-center gap-2">
-                    <Icon size={16} />
-                    <span>{mod.name}</span>
-                  </span>
-                </button>
-              );
-            })}
+          <div className="hidden overflow-hidden rounded-[1.7rem] border border-slate-700 bg-slate-950 shadow-[0_35px_100px_-35px_rgba(30,41,59,.7)] md:block">
+            <BrowserBar screen={active} />
+            <ShowcaseCanvas active={active} activeIndex={activeIndex} reducedMotion={reducedMotion} mode="browser" />
           </div>
-        </motion.div>
 
-        {/* Active Module Tagline & Highlights Summary Bar */}
-        <motion.div
-          key={activeModule.id + "-summary"}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="mt-6 text-center max-w-2xl mx-auto"
-        >
-          <p className="text-sm font-medium text-[color:var(--primary)] flex items-center justify-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[color:var(--primary)] animate-ping inline-block" />
-            {activeModule.tagline}
-          </p>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
-            {activeModule.highlights.map((item) => (
-              <span
-                key={item}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[color:var(--foreground)] bg-white/80 border border-slate-200/90 rounded-full px-3 py-1 shadow-2xs backdrop-blur-md"
-              >
-                <CheckCircle2 size={13} className="text-emerald-500" />
-                {item}
-              </span>
+          <div className="mx-auto hidden max-w-3xl rounded-[2.25rem] border-[10px] border-slate-900 bg-slate-900 p-2 shadow-2xl sm:block md:hidden">
+            <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-slate-700" />
+            <ShowcaseCanvas active={active} activeIndex={activeIndex} reducedMotion={reducedMotion} mode="tablet" />
+          </div>
+
+          <div className="mx-auto max-w-[21rem] sm:hidden">
+            <div className="rounded-[2.7rem] border-[8px] border-slate-950 bg-slate-950 p-2 shadow-2xl">
+              <div className="mx-auto mb-2 h-5 w-24 rounded-full bg-black" />
+              <ShowcaseImage active={active} activeIndex={activeIndex} reducedMotion={reducedMotion} mode="phone" />
+            </div>
+            <div className="mt-5">
+              <FeaturePanel active={active} />
+            </div>
+          </div>
+
+          <div className="mt-7 flex items-center justify-center gap-4">
+            <button type="button" onClick={previous} aria-label="Show previous ProfitFlow screen" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-[color:var(--primary)]">
+              <ChevronLeft size={19} aria-hidden="true" />
+            </button>
+            <p className="min-w-28 text-center text-sm font-bold" aria-live="polite">
+              {activeIndex + 1} / {screens.length}
+              <span className="block text-xs font-medium text-[color:var(--muted-foreground)]">{active.title}</span>
+            </p>
+            <button type="button" onClick={next} aria-label="Show next ProfitFlow screen" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-[color:var(--primary)]">
+              <ChevronRight size={19} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Choose a ProfitFlow screen">
+            {screens.map((screen, index) => (
+              <button
+                key={screen.id}
+                type="button"
+                onClick={() => goTo(index)}
+                aria-label={`Show ${screen.title} screen`}
+                aria-current={index === activeIndex ? "true" : undefined}
+                className={`h-2.5 rounded-full transition-all ${index === activeIndex ? "w-8 bg-[color:var(--primary)]" : "w-2.5 bg-slate-300 hover:bg-slate-400"}`}
+              />
             ))}
           </div>
-        </motion.div>
-
-        {/* DESKTOP / TABLET SHOWCASE (Hidden on small mobile screens) */}
-        <div className="hidden md:block mt-12 relative">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeModule.id}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -20, scale: 0.98 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mx-auto max-w-6xl"
-            >
-              {/* Optional Tablet Preview (Layered Behind Left) */}
-              <motion.div
-                initial={prefersReducedMotion ? {} : { opacity: 0, x: -40, rotate: -4 }}
-                animate={
-                  prefersReducedMotion
-                    ? {}
-                    : {
-                        opacity: 0.85,
-                        x: 0,
-                        rotate: -3,
-                        y: [0, 8, 0],
-                      }
-                }
-                transition={{
-                  duration: 0.6,
-                  y: { repeat: Infinity, duration: 6, ease: "easeInOut" },
-                }}
-                whileHover={{ opacity: 1, scale: 1.02, rotate: -1, zIndex: 30 }}
-                className="absolute -left-6 lg:-left-12 top-10 -z-10 hidden xl:block w-[320px] rounded-[2rem] bg-slate-900 p-3 shadow-2xl border border-slate-700/80 backdrop-blur-xl transition-all duration-300"
-              >
-                {/* Tablet Frame Header */}
-                <div className="flex items-center justify-between pb-2 px-3 text-[10px] text-slate-400 border-b border-slate-800 mb-2">
-                  <div className="flex items-center gap-1.5">
-                    <div className="h-2 w-2 rounded-full bg-slate-600" />
-                    <span className="font-mono text-slate-300">ProfitFlow Tablet</span>
-                  </div>
-                  <span className="text-indigo-400 font-semibold">{activeModule.badge}</span>
-                </div>
-                <div className="relative aspect-[1080/2424] w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800">
-                  <Image
-                    src={activeModule.secondaryImage}
-                    alt={`${activeModule.name} secondary view`}
-                    fill
-                    sizes="320px"
-                    className="object-contain object-top"
-                  />
-                </div>
-              </motion.div>
-
-              {/* CENTERPIECE: Large Centered Desktop Browser Dashboard Mockup */}
-              <div className="relative z-10 rounded-2xl border border-slate-700/60 bg-slate-900 shadow-[0_30px_90px_-20px_rgba(91,91,214,0.3)] backdrop-blur-2xl overflow-hidden group">
-                {/* Browser Top Navigation Bar */}
-                <div className="flex items-center justify-between border-b border-slate-800/90 bg-slate-950/90 px-4 py-3">
-                  {/* Traffic light window controls */}
-                  <div className="flex items-center gap-2">
-                    <div className="h-3 w-3 rounded-full bg-rose-500/90 shadow-inner" />
-                    <div className="h-3 w-3 rounded-full bg-amber-500/90 shadow-inner" />
-                    <div className="h-3 w-3 rounded-full bg-emerald-500/90 shadow-inner" />
-                  </div>
-
-                  {/* Browser URL address bar */}
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/90 px-4 py-1.5 text-xs font-mono text-slate-300 w-full max-w-md mx-4 shadow-inner">
-                    <Lock size={12} className="text-emerald-400 shrink-0" />
-                    <span className="text-slate-500">https://</span>
-                    <span className="text-slate-200">app.profitflow.com</span>
-                    <span className="text-indigo-400">/{activeModule.id}</span>
-                  </div>
-
-                  {/* Live status badge */}
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                    </span>
-                    <span className="hidden sm:inline text-[11px] font-semibold text-slate-300">
-                      ProfitFlow Workspace
-                    </span>
-                  </div>
-                </div>
-
-                {/* Main Browser Canvas Container */}
-                <div className="relative bg-[#0b0f19] p-4 sm:p-6 lg:p-8">
-                  {/* Split Presentation: Primary Screenshot Display + Real Feature Info Panel */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    {/* Primary Screenshot Frame (Desktop Center View) */}
-                    <div className="lg:col-span-7 flex justify-center">
-                      <motion.div
-                        whileHover={prefersReducedMotion ? {} : { scale: 1.015 }}
-                        transition={{ duration: 0.3 }}
-                        className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px] rounded-2xl border border-slate-800 bg-slate-950 p-2 shadow-2xl overflow-hidden group/img"
-                      >
-                        <div className="relative aspect-[1080/2424] w-full overflow-hidden rounded-xl bg-slate-900">
-                          <Image
-                            src={activeModule.primaryImage}
-                            alt={`${activeModule.name} ProfitFlow screenshot`}
-                            fill
-                            sizes="(max-width: 1024px) 380px, 420px"
-                            className="object-contain object-top transition-transform duration-500 group-hover/img:scale-[1.02]"
-                          />
-                        </div>
-                        {/* Glassmorphic hover overlay glow */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-indigo-500/10 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                      </motion.div>
-                    </div>
-
-                    {/* Module Detail & Second Visual Frame */}
-                    <div className="lg:col-span-5 space-y-6">
-                      <div className="rounded-2xl border border-slate-800/80 bg-slate-900/80 p-5 lg:p-6 shadow-xl backdrop-blur-xl">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-bold text-indigo-400">
-                          {activeModule.badge}
-                        </div>
-                        <h3 className="mt-3 text-xl lg:text-2xl font-bold text-white font-display">
-                          {activeModule.name} Overview
-                        </h3>
-                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-300">
-                          {activeModule.description}
-                        </p>
-
-                        <div className="mt-5 space-y-2.5 pt-4 border-t border-slate-800">
-                          {activeModule.highlights.map((hl) => (
-                            <div key={hl} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-200">
-                              <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-400">
-                                <CheckCircle2 size={13} />
-                              </div>
-                              <span>{hl}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Secondary Screen Preview inside Desktop Window */}
-                      <div className="relative rounded-2xl border border-slate-800 bg-slate-950 p-3 shadow-lg flex items-center gap-4">
-                        <div className="relative aspect-[1080/2424] w-20 shrink-0 overflow-hidden rounded-lg bg-slate-900 border border-slate-800">
-                          <Image
-                            src={activeModule.secondaryImage}
-                            alt={`${activeModule.name} detailed view`}
-                            fill
-                            sizes="80px"
-                            className="object-contain object-top"
-                          />
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Detailed View</p>
-                          <p className="text-sm font-bold text-white mt-0.5">{activeModule.name} Analytics</p>
-                          <p className="text-xs text-slate-400 mt-1">Full breakdown & exportable records anytime.</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Mobile Phone Mockup (Foreground Right) */}
-              <motion.div
-                initial={prefersReducedMotion ? {} : { opacity: 0, x: 40, y: 20 }}
-                animate={
-                  prefersReducedMotion
-                    ? {}
-                    : {
-                        opacity: 1,
-                        x: 0,
-                        y: [0, -12, 0],
-                      }
-                }
-                transition={{
-                  duration: 0.6,
-                  y: { repeat: Infinity, duration: 5, ease: "easeInOut" },
-                }}
-                whileHover={prefersReducedMotion ? {} : { scale: 1.05, rotate: 1 }}
-                className="absolute -right-4 lg:-right-10 -bottom-8 z-30 hidden lg:block w-[240px] xl:w-[270px] rounded-[2.5rem] bg-slate-950 p-3 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-slate-800 backdrop-blur-xl transition-all duration-300"
-              >
-                {/* Phone Notch & Speaker */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-3 py-1 border border-slate-800 shadow-inner">
-                  <div className="h-2 w-2 rounded-full bg-slate-950" />
-                  <div className="h-1.5 w-10 rounded-full bg-slate-800" />
-                </div>
-
-                <div className="relative aspect-[1080/2424] w-full overflow-hidden rounded-[2rem] bg-slate-900 pt-6">
-                  <Image
-                    src={activeModule.phoneImage}
-                    alt={`${activeModule.name} Mobile screenshot`}
-                    fill
-                    sizes="(max-width: 1280px) 240px, 270px"
-                    className="object-contain object-top"
-                  />
-                </div>
-
-                {/* Floating Mobile Badge */}
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-30 rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-[11px] font-semibold text-slate-200 shadow-xl backdrop-blur-md flex items-center gap-1.5 whitespace-nowrap">
-                  <Smartphone size={13} className="text-indigo-400" />
-                  <span>Mobile App View</span>
-                </div>
-              </motion.div>
-            </motion.div>
-          </AnimatePresence>
+          <p className="sr-only">Use the previous and next buttons, swipe, or press the left and right arrow keys to browse screenshots.</p>
         </div>
 
-        {/* MOBILE SHOWCASE CAROUSEL (Visible on Mobile screens < md) */}
-        <div className="block md:hidden mt-10">
-          <div className="relative mx-auto max-w-sm">
-            {/* Phone Frame Container */}
-            <div className="relative rounded-[2.5rem] bg-slate-950 p-3 shadow-2xl border-4 border-slate-800">
-              {/* Phone Notch */}
-              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-3 py-1 border border-slate-800">
-                <div className="h-2 w-2 rounded-full bg-slate-950" />
-                <div className="h-1.5 w-10 rounded-full bg-slate-800" />
-              </div>
+        <PlatformHighlights />
+        <TrustPanel />
 
-              {/* Swipeable Screen Content */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeMobileModule.id}
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -50 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="relative aspect-[1080/2424] w-full overflow-hidden rounded-[2rem] bg-slate-900 pt-6"
-                >
-                  <Image
-                    src={activeMobileModule.primaryImage}
-                    alt={`${activeMobileModule.name} ProfitFlow app screenshot`}
-                    fill
-                    sizes="340px"
-                    className="object-contain object-top"
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Mobile Carousel Controls & Module Info */}
-            <div className="mt-6 text-center space-y-4">
-              <div className="flex items-center justify-between px-4">
-                <button
-                  onClick={handlePrevMobile}
-                  aria-label="Previous screenshot"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md active:scale-95 transition-transform"
-                >
-                  <ChevronLeft size={20} />
-                </button>
-
-                <div>
-                  <span className="text-xs font-semibold text-[color:var(--primary)] uppercase tracking-wider">
-                    {mobileIndex + 1} of {modules.length}
-                  </span>
-                  <h3 className="text-lg font-bold text-[color:var(--foreground)] font-display">
-                    {activeMobileModule.name}
-                  </h3>
-                </div>
-
-                <button
-                  onClick={handleNextMobile}
-                  aria-label="Next screenshot"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md active:scale-95 transition-transform"
-                >
-                  <ChevronRight size={20} />
-                </button>
-              </div>
-
-              <p className="text-xs text-[color:var(--muted-foreground)] px-6">
-                {activeMobileModule.description}
-              </p>
-
-              {/* Swipe Pagination Dots */}
-              <div className="flex items-center justify-center gap-2 pt-2">
-                {modules.map((m, idx) => (
-                  <button
-                    key={m.id}
-                    onClick={() => {
-                      setMobileIndex(idx);
-                      setActiveModuleId(m.id);
-                    }}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${
-                      idx === mobileIndex ? "w-7 bg-[color:var(--primary)]" : "w-2.5 bg-slate-300"
-                    }`}
-                    aria-label={`Go to ${m.name}`}
-                  />
-                ))}
-              </div>
-            </div>
+        <div className="mt-16 rounded-[2rem] bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-6 py-12 text-center text-white shadow-[var(--shadow-lg)] sm:px-10">
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Ready to experience ProfitFlow?</h2>
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-indigo-100">Open the official ProfitFlow application or speak with our team about your business needs.</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button href={externalLinks.webApp} variant="inverse" className="min-h-12">Start Free Trial</Button>
+            <Button href={externalLinks.webApp} variant="inverseOutline" className="min-h-12">Open Web App</Button>
+            <Button href="/contact" variant="inverseOutline" className="min-h-12">Contact Sales</Button>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BrowserBar({ screen }: { screen: ProductScreen }) {
+  return (
+    <div className="flex items-center gap-4 border-b border-slate-800 bg-slate-900 px-4 py-3">
+      <span className="flex gap-2" aria-hidden="true">
+        <span className="h-3 w-3 rounded-full bg-rose-500" />
+        <span className="h-3 w-3 rounded-full bg-amber-400" />
+        <span className="h-3 w-3 rounded-full bg-emerald-500" />
+      </span>
+      <div className="mx-auto flex min-w-0 max-w-xl flex-1 items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-xs text-slate-300">
+        <Lock size={12} className="shrink-0 text-emerald-400" aria-hidden="true" />
+        <span className="truncate">ProfitFlow application · {screen.title}</span>
+      </div>
+      <span className="hidden text-xs font-semibold text-slate-400 lg:block">Official product view</span>
+    </div>
+  );
+}
+
+function ShowcaseCanvas({ active, activeIndex, reducedMotion, mode }: { active: ProductScreen; activeIndex: number; reducedMotion: boolean; mode: "browser" | "tablet" }) {
+  return (
+    <div className={`grid items-center gap-8 bg-gradient-to-br from-slate-950 to-indigo-950 ${mode === "browser" ? "p-8 lg:grid-cols-[1.12fr_.88fr] lg:p-12" : "p-6"}`}>
+      <ShowcaseImage active={active} activeIndex={activeIndex} reducedMotion={reducedMotion} mode={mode} />
+      <FeaturePanel active={active} />
+    </div>
+  );
+}
+
+function ShowcaseImage({ active, activeIndex, reducedMotion, mode }: { active: ProductScreen; activeIndex: number; reducedMotion: boolean; mode: "browser" | "tablet" | "phone" }) {
+  const aspectClass = mode === "phone" ? "aspect-[1080/2424]" : "aspect-[4/5] max-h-[43rem]";
+  return (
+    <div className={`relative mx-auto w-full overflow-hidden bg-white ${mode === "phone" ? "rounded-[2rem]" : "max-w-xl rounded-2xl border border-white/10 shadow-2xl"}`}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={active.id}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -28 }}
+          transition={{ duration: reducedMotion ? 0.01 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className={`relative mx-auto w-full ${aspectClass}`}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${activeIndex + 1} of ${screens.length}: ${active.title}`}
+        >
+          <Image
+            src={active.image}
+            alt={active.alt}
+            fill
+            loading="lazy"
+            sizes={mode === "phone" ? "336px" : mode === "tablet" ? "640px" : "(max-width: 1024px) 70vw, 520px"}
+            className="object-contain object-top"
+          />
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function FeaturePanel({ active }: { active: ProductScreen }) {
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={active.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="rounded-3xl border border-white/10 bg-white/5 p-6 text-white backdrop-blur-xl lg:p-8">
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-indigo-300">Inside ProfitFlow</p>
+        <h3 className="mt-3 text-3xl font-extrabold">{active.title}</h3>
+        <p className="mt-4 leading-7 text-slate-300">{active.description}</p>
+        <ul className="mt-6 space-y-3">
+          {active.benefits.map((benefit) => (
+            <li key={benefit} className="flex items-center gap-3 text-sm font-semibold text-slate-100">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300"><Check size={14} aria-hidden="true" /></span>
+              {benefit}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+function PlatformHighlights() {
+  return (
+    <section aria-labelledby="platform-highlights-heading" className="mt-20">
+      <div className="mx-auto max-w-3xl text-center">
+        <p className="text-xs font-bold uppercase tracking-[.2em] text-[color:var(--primary)]">One connected platform</p>
+        <h2 id="platform-highlights-heading" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Everything your business needs to keep moving</h2>
+      </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {platformHighlights.map(([title, Icon]) => (
+          <article key={title} className="group flex items-center gap-4 rounded-2xl border border-[color:var(--border)] bg-white p-5 shadow-[var(--shadow-sm)] transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-[var(--shadow-md)]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[color:var(--primary)]"><Icon size={20} aria-hidden="true" /></span>
+            <h3 className="text-sm font-bold">{title}</h3>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function TrustPanel() {
+  return (
+    <section aria-labelledby="product-trust-heading" className="mt-16 rounded-[2rem] border border-indigo-100 bg-white p-6 shadow-[var(--shadow-md)] sm:p-10">
+      <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-[color:var(--primary)]">Built for daily business</p>
+          <h2 id="product-trust-heading" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Why businesses choose ProfitFlow</h2>
+          <p className="mt-4 leading-7 text-[color:var(--muted-foreground)]">A practical experience designed to make essential business work easier to manage from wherever you operate.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {trustPoints.map(([title, Icon]) => (
+            <div key={title} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4 text-sm font-bold">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[color:var(--primary)] shadow-sm"><Icon size={18} aria-hidden="true" /></span>
+              {title}
+            </div>
+          ))}
         </div>
       </div>
     </section>

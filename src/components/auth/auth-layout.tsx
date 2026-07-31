@@ -13,7 +13,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       <aside className="relative hidden overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-[color:var(--primary)] p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div aria-hidden="true" className="absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-emerald-400/15 blur-3xl" />
         <Link href="/" aria-label="Return to ProfitFlow homepage" className="relative inline-flex w-fit rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-          <Image src="/assets/logo/profitflow-logo-horizontal.png" alt="ProfitFlow" width={190} height={51} priority sizes="190px" className="h-auto w-[190px] object-contain brightness-0 invert" />
+          <Image src="/assets/logo/profitflow-logo-horizontal-dark.png" alt="ProfitFlow" width={190} height={51} priority sizes="190px" className="h-auto w-[190px] object-contain" />
         </Link>
         <div className="relative my-12 max-w-xl">
           <p className="text-sm font-bold uppercase tracking-[.2em] text-emerald-300">Manage Better. Profit More.</p>
@@ -36,7 +36,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 items-center justify-center px-4 py-8 sm:px-6 sm:py-12 lg:px-10 xl:px-16">
         <div className="w-full max-w-xl">
           <div className="mb-8 flex items-center justify-between lg:hidden">
-            <Link href="/" aria-label="Return to ProfitFlow homepage"><Image src="/assets/logo/profitflow-logo-horizontal.png" alt="ProfitFlow" width={160} height={43} priority sizes="160px" className="h-auto w-[150px] object-contain" /></Link>
+            <Link href="/" aria-label="Return to ProfitFlow homepage"><Image src="/assets/logo/profitflow-logo-horizontal-light.png" alt="ProfitFlow" width={160} height={43} priority sizes="160px" className="h-auto w-[150px] object-contain" /></Link>
             <Link href="/" className="text-sm font-semibold text-[color:var(--primary)] hover:underline">Back home</Link>
           </div>
           <motion.div initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45, ease: [.22, 1, .36, 1] }}>{children}</motion.div>

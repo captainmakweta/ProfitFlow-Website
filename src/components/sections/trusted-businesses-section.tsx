@@ -44,7 +44,7 @@ const benefitCards: BenefitCard[] = [
   },
   {
     title: "Know Your Profits Instantly",
-    description: "Get automated P&L summaries, cash flow statements, and real-time net profit margins.",
+    description: "Review sales, expenses, and profit summaries from the records your team enters.",
     icon: TrendingUp,
     gradient: "from-purple-500 to-pink-600",
   },
@@ -62,13 +62,13 @@ const benefitCards: BenefitCard[] = [
   },
   {
     title: "Powerful Business Reports",
-    description: "Generate tax-ready financial exports, sales velocity charts, and shift breakdown reports.",
+    description: "Generate exports, sales summaries, inventory views, and operational reports for business review.",
     icon: FileSpreadsheet,
     gradient: "from-emerald-500 to-teal-600",
   },
   {
     title: "Employee Accountability",
-    description: "Assign granular role permissions, track clock-in attendance, and calculate commissions.",
+    description: "Assign role permissions, keep employee records, and monitor staff activity.",
     icon: Users2,
     gradient: "from-amber-500 to-orange-600",
   },
@@ -88,21 +88,21 @@ const statItems = [
     icon: ShieldCheck,
   },
   {
-    value: "< 1s",
+    value: "Sync",
     label: "Cloud Sync",
-    description: "Instant transaction telemetry across devices",
+    description: "Keeps supported records aligned across devices",
     icon: RefreshCw,
   },
   {
-    value: "100%",
-    label: "Offline Ready",
-    description: "Zero sales loss even without internet connection",
+    value: "Offline",
+    label: "Offline-Friendly",
+    description: "Supports work during connection interruptions",
     icon: WifiOff,
   },
   {
-    value: "256-bit",
+    value: "Secure",
     label: "Fast & Secure",
-    description: "Practical safeguards for business records",
+    description: "Authentication and access controls for records",
     icon: KeyRound,
   },
 ];

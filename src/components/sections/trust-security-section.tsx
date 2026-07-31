@@ -32,49 +32,49 @@ interface SecurityCard {
 const securityCards: SecurityCard[] = [
   {
     title: "Secure Authentication",
-    description: "Multi-factor authentication, biometric logins, and session key protection keep your accounts safe.",
+    description: "Authenticated sessions and account controls help protect access to business records.",
     icon: Lock,
     accent: "from-blue-500 to-indigo-600",
   },
   {
     title: "Cloud Backup",
-    description: "Automatic real-time encrypted cloud backups ensure your store records are never lost or corrupted.",
+    description: "Cloud synchronization helps keep supported store records available across devices.",
     icon: CloudCheck,
     accent: "from-indigo-500 to-purple-600",
   },
   {
-    title: "Encrypted Data Storage",
-    description: "256-bit encryption for all transaction receipts, inventory logs, and customer financial records.",
+    title: "Data Protection",
+    description: "ProfitFlow is designed to protect transaction, inventory, customer, and financial records with practical safeguards.",
     icon: Database,
     accent: "from-purple-500 to-pink-600",
   },
   {
     title: "Offline Mode",
-    description: "Seamless local database caching allows full register checkout and sales logging even without internet.",
+    description: "Supported workflows can continue during connection interruptions and sync when the connection returns.",
     icon: WifiOff,
     accent: "from-cyan-500 to-blue-600",
   },
   {
     title: "Automatic Synchronization",
-    description: "Instant background data syncing when reconnected ensures multi-device telemetry remains consistent.",
+    description: "Background synchronization keeps eligible records consistent across supported devices.",
     icon: RefreshCw,
     accent: "from-blue-600 to-teal-600",
   },
   {
     title: "Role-Based Access Control",
-    description: "Granular staff permissions restricting cashier, manager, and administrator access rights.",
+    description: "Staff permissions help separate cashier, manager, and administrator responsibilities.",
     icon: UserCheck,
     accent: "from-emerald-500 to-teal-600",
   },
   {
     title: "Business Data Privacy",
-    description: "Strict data privacy standards ensuring your business financial metrics remain private and confidential.",
+    description: "Privacy-focused handling helps keep business information limited to authorized access.",
     icon: ShieldAlert,
     accent: "from-amber-500 to-orange-600",
   },
   {
     title: "Reliable Performance",
-    description: "High-speed database engine optimized for instant product searches and zero checkout latency.",
+    description: "Responsive product search and checkout flows help teams work quickly during busy periods.",
     icon: Zap,
     accent: "from-rose-500 to-pink-600",
   },
@@ -144,11 +144,11 @@ export function TrustSecuritySection() {
           </div>
 
           <h2 className="mt-5 text-3xl font-extrabold tracking-[-0.03em] text-[color:var(--foreground)] sm:text-4xl lg:text-5xl font-display leading-[1.15]">
-            Your business data deserves enterprise-grade protection.
+            Your business data deserves careful protection.
           </h2>
 
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-[color:var(--muted-foreground)] max-w-2xl mx-auto">
-            ProfitFlow is designed with security, reliability, and performance at its core so your business information remains protected and available whenever you need it.
+            ProfitFlow is designed with secure authentication, cloud synchronization, and dependable performance patterns for everyday business operations.
           </p>
         </motion.div>
 
@@ -171,7 +171,7 @@ export function TrustSecuritySection() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold font-display">ProfitFlow Security Shield</h3>
-                    <p className="text-xs text-slate-400">Live Encryption & Telemetry</p>
+                    <p className="text-xs text-slate-400">Authentication & Sync Overview</p>
                   </div>
                 </div>
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
@@ -186,9 +186,9 @@ export function TrustSecuritySection() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 text-xs text-slate-300 font-semibold">
                       <Lock size={15} className="text-indigo-400" />
-                      <span>Data Storage Protocol</span>
+                      <span>Data Protection</span>
                     </div>
-                    <span className="text-xs font-mono font-bold text-emerald-400">AES 256-bit</span>
+                    <span className="text-xs font-mono font-bold text-emerald-400">HTTPS</span>
                   </div>
                   <div className="mt-3 h-2 w-full rounded-full bg-slate-800 overflow-hidden">
                     <div className="h-full w-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full" />
@@ -199,22 +199,22 @@ export function TrustSecuritySection() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 text-xs text-slate-300 font-semibold">
                       <CloudCheck size={15} className="text-indigo-400" />
-                      <span>Automated Cloud Mirror</span>
+                      <span>Cloud Synchronization</span>
                     </div>
-                    <span className="text-xs font-mono font-bold text-indigo-300">Continuous Sync</span>
+                    <span className="text-xs font-mono font-bold text-indigo-300">Supported Records</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-2">Zero-data-loss transaction logging with instant multi-region failover.</p>
+                  <p className="text-[11px] text-slate-400 mt-2">Eligible records sync across supported devices when connectivity is available.</p>
                 </div>
 
                 <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 backdrop-blur-md">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 text-xs text-slate-300 font-semibold">
                       <WifiOff size={15} className="text-indigo-400" />
-                      <span>Offline Transaction Engine</span>
+                      <span>Offline-Friendly Workflows</span>
                     </div>
-                    <span className="text-xs font-mono font-bold text-emerald-400">Ready (Encrypted)</span>
+                    <span className="text-xs font-mono font-bold text-emerald-400">Sync on reconnect</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-2">Local sqlite/encrypted storage syncs seamlessly upon network reconnect.</p>
+                  <p className="text-[11px] text-slate-400 mt-2">Supported records can be captured locally and synchronized when the network returns.</p>
                 </div>
               </div>
 
@@ -222,9 +222,9 @@ export function TrustSecuritySection() {
               <div className="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-emerald-400" />
-                  Strict Business Data Isolation
+                  Authorized access controls
                 </span>
-                <span className="font-mono text-indigo-400">SSL / TLS 1.3</span>
+                <span className="font-mono text-indigo-400">HTTPS</span>
               </div>
             </div>
           </motion.div>

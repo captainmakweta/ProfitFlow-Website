@@ -460,7 +460,7 @@ export function CloudSyncMockup() {
           </div>
           <div>
             <h4 className="text-sm font-semibold text-[color:var(--foreground)]">Offline Support & Cloud Backup</h4>
-            <p className="text-xs text-[color:var(--muted-foreground)]">256-Bit Encrypted Data</p>
+            <p className="text-xs text-[color:var(--muted-foreground)]">Protected business records</p>
           </div>
         </div>
         <span className="text-xs font-bold text-sky-600 bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/20 flex items-center gap-1">

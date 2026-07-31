@@ -60,7 +60,7 @@ const homeFeatures = [
   {
     icon: CloudCheck,
     title: "Cloud Backup",
-    description: "Automatic encrypted cloud backups, multi-device synchronization, and zero-data-loss offline storage.",
+    description: "Cloud synchronization, multi-device access, and offline-friendly record handling for supported workflows.",
     badge: "Protected",
   },
 ];

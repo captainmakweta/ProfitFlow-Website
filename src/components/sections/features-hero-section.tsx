@@ -65,7 +65,7 @@ export function FeaturesHeroSection() {
             variants={prefersReducedMotion ? {} : itemVariants}
             className="mt-8 max-w-3xl mx-auto text-lg sm:text-xl leading-relaxed text-[color:var(--muted-foreground)]"
           >
-            ProfitFlow combines inventory, sales & POS, accounting, employee management, financial reports, expense tracking, and real-time business analytics into one intelligent platform.
+            ProfitFlow combines inventory, sales, expenses, customers, employees, reports, and business insights into one connected platform.
           </motion.p>
 
           <motion.div
@@ -76,7 +76,7 @@ export function FeaturesHeroSection() {
               Start Free Trial
             </Button>
             <Button href="/contact" variant="secondary" className="min-w-[190px] h-12 text-base font-semibold">
-              Watch Demo
+              Contact Sales
               <ArrowRight size={18} className="ml-2" />
             </Button>
           </motion.div>
@@ -93,7 +93,7 @@ export function FeaturesHeroSection() {
               <CheckCircle2 size={16} className="text-[color:var(--success)]" /> No Credit Card Required
             </span>
             <span className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-[color:var(--success)]" /> 2-Minute Setup
+              <CheckCircle2 size={16} className="text-[color:var(--success)]" /> Guided setup
             </span>
           </motion.div>
         </motion.div>
@@ -108,11 +108,11 @@ export function FeaturesHeroSection() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-left">
             <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4">
               <div className="flex items-center justify-between text-xs text-[color:var(--muted-foreground)] font-medium mb-1">
-                <span>Total Revenue</span>
+                <span>Sales Overview</span>
                 <TrendingUp size={16} className="text-[color:var(--success)]" />
               </div>
-              <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">$48,920.00</p>
-              <span className="text-[11px] font-semibold text-[color:var(--success)]">+14.2% vs last month</span>
+              <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">Daily summary</p>
+              <span className="text-[11px] font-semibold text-[color:var(--success)]">Sales and stock context</span>
             </div>
 
             <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4">
@@ -120,8 +120,8 @@ export function FeaturesHeroSection() {
                 <span>Active SKUs</span>
                 <Zap size={16} className="text-[color:var(--primary)]" />
               </div>
-              <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">1,420 Items</p>
-              <span className="text-[11px] font-semibold text-[color:var(--primary)]">Real-time synced</span>
+              <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">Products</p>
+              <span className="text-[11px] font-semibold text-[color:var(--primary)]">Inventory visibility</span>
             </div>
 
             <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4">
@@ -130,7 +130,7 @@ export function FeaturesHeroSection() {
                 <Sparkles size={16} className="text-[color:var(--accent)]" />
               </div>
               <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">Real-time</p>
-              <span className="text-[11px] font-semibold text-[color:var(--accent)]">Automated Telemetry</span>
+              <span className="text-[11px] font-semibold text-[color:var(--accent)]">Operational summaries</span>
             </div>
 
             <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4">
@@ -138,8 +138,8 @@ export function FeaturesHeroSection() {
                 <span>Cloud & Offline</span>
                 <ShieldCheck size={16} className="text-[color:var(--success)]" />
               </div>
-              <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">100% Uptime</p>
-              <span className="text-[11px] font-semibold text-[color:var(--success)]">Secure cloud access</span>
+              <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">Sync-ready</p>
+              <span className="text-[11px] font-semibold text-[color:var(--success)]">Web and Android access</span>
             </div>
           </div>
         </motion.div>

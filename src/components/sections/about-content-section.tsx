@@ -192,8 +192,8 @@ export function AboutContentSection() {
                   </div>
                   <div className="rounded-2xl bg-slate-950/80 p-4 border border-slate-800 flex items-center justify-between">
                     <div>
-                      <p className="text-xs text-slate-400">Data Encryption</p>
-                      <p className="text-sm font-bold text-emerald-400">256-bit Encrypted Cloud</p>
+                      <p className="text-xs text-slate-400">Data Protection</p>
+                      <p className="text-sm font-bold text-emerald-400">Cloud sync safeguards</p>
                     </div>
                     <Lock size={20} className="text-emerald-400" />
                   </div>

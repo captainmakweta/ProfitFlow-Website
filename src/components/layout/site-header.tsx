@@ -18,15 +18,19 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         {/* Logo acting as Home button */}
-        <Link href="/" aria-label="ProfitFlow home" className="flex items-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] focus-visible:ring-offset-2">
+        <Link
+          href="/"
+          aria-label="ProfitFlow home"
+          className="flex items-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] focus-visible:ring-offset-2"
+        >
           <Image
-            src="/assets/logo/profitflow-logo-horizontal.png"
-            alt="ProfitFlow logo"
+            src="/assets/logo/profitflow-logo-horizontal-light.png"
+            alt="ProfitFlow"
             width={220}
-            height={60}
+            height={72}
             priority
-            sizes="(max-width: 640px) 150px, (max-width: 1024px) 180px, 220px"
-            className="h-auto w-[150px] object-contain sm:w-[180px] lg:w-[220px]"
+            sizes="(max-width: 640px) 140px, (max-width: 1024px) 170px, 220px"
+            className="h-auto w-[140px] max-w-[140px] object-contain sm:w-[170px] sm:max-w-[170px] lg:w-[220px] lg:max-w-[220px]"
           />
         </Link>
 

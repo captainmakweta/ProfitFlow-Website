@@ -1,4 +1,6 @@
 const FALLBACK_WEB_APP_URL = "https://profitflow-27e52.web.app";
+const SUPPORT_EMAIL = "profitflow.support@gmail.com";
+const SUPPORT_WHATSAPP_NUMBER = "255747461440";
 
 function validatedHttpsUrl(value: string | undefined, fallback: string): string {
   try {
@@ -12,9 +14,23 @@ function validatedHttpsUrl(value: string | undefined, fallback: string): string 
   }
 }
 
+function webAppRoute(baseUrl: string, route: string): string {
+  const url = new URL(baseUrl);
+  url.pathname = route;
+  url.search = "";
+  url.hash = "";
+  return url.toString().replace(/\/$/, "");
+}
+
+const webAppUrl = validatedHttpsUrl(
+  process.env.NEXT_PUBLIC_PROFITFLOW_WEB_APP_URL,
+  FALLBACK_WEB_APP_URL,
+);
+
 export const externalLinks = Object.freeze({
-  webApp: validatedHttpsUrl(
-    process.env.NEXT_PUBLIC_PROFITFLOW_WEB_APP_URL,
-    FALLBACK_WEB_APP_URL,
-  ),
+  webApp: webAppUrl,
+  webAppRegistration: webAppRoute(webAppUrl, "/register"),
+  webAppPasswordRecovery: webAppRoute(webAppUrl, "/forgot-password"),
+  supportEmail: `mailto:${SUPPORT_EMAIL}`,
+  supportWhatsApp: `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}`,
 });

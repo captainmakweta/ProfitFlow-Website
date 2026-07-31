@@ -69,10 +69,10 @@ export default function FeaturesPage() {
         description="Process transactions faster than ever with our modern POS system. Accept multiple payment methods, manage customer transactions, and sync sales data instantly across your business."
         benefits={[
           "Fast and intuitive checkout experience",
-          "Multiple payment gateway integrations & NFC",
-          "Receipt printing and digital SMS/Email receipts",
-          "Split payments and gift card management",
-          "Mobile POS support for on-the-go sales",
+          "Cash and recorded payment tracking",
+          "Receipt printing and digital receipt records",
+          "Clear sale summaries for daily reconciliation",
+          "Mobile-friendly POS support for daily sales",
         ]}
         imagePosition="left"
         accentColor="from-[#7C3AED]"
@@ -82,10 +82,10 @@ export default function FeaturesPage() {
       {/* Feature 3: Expenses */}
       <FeatureSection
         title="Expense Tracking"
-        description="Monitor every rupee spent on your business. Categorize expenses, track suppliers, and get detailed insights into your spending patterns to optimize costs and improve profitability."
+        description="Monitor business spending in one place. Categorize expenses, track supplier costs, and review spending patterns to improve cost control."
         benefits={[
           "Automatic expense categorization",
-          "Digital receipt scanning and cloud storage",
+          "Digital receipt records and supporting notes",
           "Supplier payment tracking and schedules",
           "Expense budgeting and real-time alerts",
           "Cost analysis and tax deduction reports",
@@ -102,9 +102,9 @@ export default function FeaturesPage() {
         benefits={[
           "Detailed customer profiles and purchase history",
           "Custom loyalty program and points tracking",
-          "Customer segmentation and RFM analysis",
-          "Purchase behavior and churn prediction",
-          "Email and SMS marketing automation",
+          "Customer grouping for easier follow-up",
+          "Repeat purchase and customer activity insights",
+          "Customer contact details kept with sales context",
         ]}
         imagePosition="left"
         accentColor="from-[#10b981]"
@@ -117,8 +117,8 @@ export default function FeaturesPage() {
         description="Manage your team efficiently with comprehensive employee management tools. Track shifts, manage attendance, calculate payroll, and maintain employee records all in one place."
         benefits={[
           "Shift scheduling and automated roster manager",
-          "Attendance tracking with geolocation validation",
-          "Automated payroll calculation and digital payslips",
+          "Attendance and staff activity tracking",
+          "Employee records and role-based access",
           "Leave management and holiday requests",
           "Staff sales performance tracking and commission calculations",
         ]}
@@ -135,8 +135,8 @@ export default function FeaturesPage() {
           "Automated profit and loss (P&L) statements",
           "Sales summaries and revenue trend analysis",
           "Inventory valuation and deadstock reports",
-          "Customer acquisition and lifetime value metrics",
-          "One-click CSV & PDF export for tax compliance",
+          "Customer and product activity summaries",
+          "CSV and PDF exports for business review",
         ]}
         imagePosition="left"
         accentColor="from-[#06b6d4]"
@@ -151,7 +151,7 @@ export default function FeaturesPage() {
           "Real-time gross margin & net profit calculations",
           "Fast-moving SKU velocity and reorder metrics",
           "Peak store traffic & sales hour identification",
-          "Expense anomaly detection & cost management",
+          "Expense visibility and cost management",
           "Multi-branch growth telemetry & store comparison",
         ]}
         imagePosition="right"
@@ -162,13 +162,13 @@ export default function FeaturesPage() {
       {/* Feature 8: Payments */}
       <FeatureSection
         title="Payments & Checkout Engine"
-        description="Accept payments seamlessly with built-in support for cards, mobile money, digital wallets, cash, and split payments. Get instant payouts directly into your business bank account."
+        description="Record checkout payments clearly, keep sale totals organized, and review payment activity alongside inventory and customer records."
         benefits={[
-          "Support for Credit/Debit cards, M-Pesa, & Mobile Money",
-          "Split-tender payments across multiple payment modes",
-          "Instant settlement & low transaction fees",
-          "Automated payment reconciliation with accounting",
-          "Secure payment workflows with access controls",
+          "Cash and recorded payment method tracking",
+          "Clear checkout summaries for each sale",
+          "Payment status visibility for daily review",
+          "Sales records connected with inventory updates",
+          "Role-aware access to checkout workflows",
         ]}
         imagePosition="left"
         accentColor="from-[#8b5cf6]"
@@ -178,13 +178,13 @@ export default function FeaturesPage() {
       {/* Feature 9: Cloud Sync & Offline Support */}
       <FeatureSection
         title="Cloud Sync & Offline Support"
-        description="Never lose a sale during internet outages. ProfitFlow operates seamlessly offline, caching transactions locally and automatically syncing to the secure cloud when back online."
+        description="Keep supported workflows usable during connection interruptions, then synchronize eligible records when connectivity returns."
         benefits={[
-          "Full offline functionality for sales & register operations",
-          "Automatic background sync when connection resumes",
-          "Continuous encrypted cloud backup & disaster recovery",
+          "Offline-friendly sales and register workflows",
+          "Background sync when connection resumes",
+          "Cloud synchronization for supported business records",
           "Multi-device synchronization across branches",
-          "Enterprise data encryption in transit and at rest",
+          "Secure authentication and access controls",
         ]}
         imagePosition="right"
         accentColor="from-[#0284c7]"

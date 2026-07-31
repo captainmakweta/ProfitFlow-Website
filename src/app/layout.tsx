@@ -29,13 +29,13 @@ export const metadata: Metadata = {
     url: "/",
     siteName: SITE_NAME,
     type: "website",
-    images: [{ url: "/assets/logo/profitflow-logo-horizontal.png", alt: "ProfitFlow" }],
+    images: [{ url: "/assets/logo/profitflow-logo-horizontal-light.png", alt: "ProfitFlow" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "ProfitFlow | Business Management Software",
     description: "Manage sales, inventory, expenses, customers, employees, and business insights with ProfitFlow.",
-    images: ["/assets/logo/profitflow-logo-horizontal.png"],
+    images: ["/assets/logo/profitflow-logo-horizontal-light.png"],
   },
   icons: {
     icon: "/favicon.ico",
@@ -60,7 +60,7 @@ export default function RootLayout({
       name: SITE_NAME,
       url: SITE_URL,
       email: SUPPORT_EMAIL,
-      logo: `${SITE_URL}/assets/logo/profitflow-logo-horizontal.png`,
+      logo: `${SITE_URL}/assets/logo/profitflow-logo-horizontal-light.png`,
       sameAs: SOCIAL_URLS,
     },
     {
