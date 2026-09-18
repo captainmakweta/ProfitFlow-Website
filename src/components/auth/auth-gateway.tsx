@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "@/components/ui/logo";
 import {
   ArrowRight,
   BarChart3,
@@ -158,14 +158,7 @@ export function AuthGateway() {
             aria-label="ProfitFlow home"
             className="inline-flex rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] focus-visible:ring-offset-4"
           >
-            <Image
-              src="/assets/logo/profitflow-logo-horizontal-light.png"
-              alt="ProfitFlow"
-              width={190}
-              height={54}
-              priority
-              className="h-auto w-[172px] sm:w-[190px]"
-            />
+            <Logo theme="on-light" size="lg" />
           </Link>
           <p className="mt-6 text-sm font-bold uppercase tracking-[.18em] text-[color:var(--primary)]">
             ProfitFlow workspace access

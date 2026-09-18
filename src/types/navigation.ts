@@ -1,14 +1,14 @@
 export interface NavItem {
-  label: string;
+  labelKey: string;
   href: string;
 }
 
 export interface FooterLink {
-  label: string;
+  labelKey: string;
   href: string;
 }
 
 export interface FooterGroup {
-  title: string;
+  titleKey: string;
   links: FooterLink[];
 }

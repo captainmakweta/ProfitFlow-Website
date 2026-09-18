@@ -1,9 +1,10 @@
-import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { footerNavigation, legalNavigation } from "@/constants/navigation";
 import { SOCIAL_URLS } from "@/constants/site";
 import { externalLinks } from "@/config/external-links";
 import { WebAppLink } from "@/components/ui/web-app-link";
+import { Logo } from "@/components/ui/logo";
+import { Link } from "@/i18n/navigation";
 
 const socialLinks = [
   ["Instagram", SOCIAL_URLS[0]],
@@ -15,6 +16,9 @@ const socialLinks = [
 ] as const;
 
 export function SiteFooter() {
+  const t = useTranslations("nav");
+  const tFooter = useTranslations("footer");
+
   return (
     <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -23,24 +27,16 @@ export function SiteFooter() {
             <div className="mb-5 flex items-center">
               <Link
                 href="/"
-                aria-label="ProfitFlow home"
+                aria-label={t("homeAriaLabel")}
                 className="inline-flex rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950"
               >
-                <Image
-                  src="/assets/logo/profitflow-logo-horizontal-dark.png"
-                  alt="ProfitFlow"
-                  width={230}
-                  height={80}
-                  priority={false}
-                  sizes="(max-width: 640px) 160px, (max-width: 1024px) 190px, 230px"
-                  className="h-auto w-[160px] max-w-[160px] object-contain sm:w-[190px] sm:max-w-[190px] lg:w-[230px] lg:max-w-[230px]"
-                />
+                <Logo theme="on-dark" size="lg" />
               </Link>
             </div>
             <p className="max-w-md text-sm leading-7 text-slate-400">
-              Premium operating software for modern retail, wholesale, and growing businesses across Africa.
+              {tFooter("tagline")}
             </p>
-            <nav aria-label="Social media" className="mt-6 flex flex-wrap gap-3">
+            <nav aria-label={tFooter("socialAriaLabel")} className="mt-6 flex flex-wrap gap-3">
               {socialLinks.map(([label, href]) => (
                 <a
                   key={label}
@@ -56,18 +52,18 @@ export function SiteFooter() {
           </div>
 
           {footerNavigation.map((group) => (
-            <div key={group.title}>
+            <div key={group.titleKey}>
               <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-100">
-                {group.title}
+                {tFooter(group.titleKey)}
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     {link.href === externalLinks.webApp ? (
-                      <WebAppLink className="transition hover:text-white">{link.label}</WebAppLink>
+                      <WebAppLink className="transition hover:text-white">{t(link.labelKey)}</WebAppLink>
                     ) : (
                       <Link href={link.href} className="transition hover:text-white">
-                        {link.label}
+                        {t(link.labelKey)}
                       </Link>
                     )}
                   </li>
@@ -78,11 +74,11 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-slate-800 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 ProfitFlow. All rights reserved.</p>
+          <p>{tFooter("copyright")}</p>
           <div className="flex flex-wrap gap-4">
             {legalNavigation.map((link) => (
               <Link key={link.href} href={link.href} className="transition hover:text-white">
-                {link.label}
+                {t(link.labelKey)}
               </Link>
             ))}
           </div>

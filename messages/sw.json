@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "title": "ProfitFlow | Programu ya Usimamizi wa Biashara",
+    "description": "ProfitFlow ni jukwaa la kipekee la SaaS kwa maduka ya rejareja, jumla, supermarket, maduka ya dawa, mikahawa, na biashara zinazokua barani Afrika.",
+    "ogDescription": "Simamia mauzo, hisa, matumizi, wateja, wafanyakazi, na maarifa ya biashara na ProfitFlow."
+  },
+  "layout": {
+    "skipToContent": "Ruka hadi kwenye maudhui makuu"
+  },
+  "nav": {
+    "home": "Nyumbani",
+    "features": "Vipengele",
+    "pricing": "Bei",
+    "about": "Kuhusu Sisi",
+    "contact": "Wasiliana Nasi",
+    "support": "Msaada",
+    "supportFaqs": "Maswali ya Msaada",
+    "login": "Ingia",
+    "getStarted": "Anza Bila Malipo",
+    "privacyPolicy": "Sera ya Faragha",
+    "terms": "Vigezo na Masharti",
+    "dataDeletion": "Ufutaji wa Data",
+    "cookies": "Sera ya Vidakuzi",
+    "acceptableUse": "Matumizi Yanayokubalika",
+    "security": "Usalama",
+    "legalCenter": "Kituo cha Sheria",
+    "homeAriaLabel": "Nyumbani kwa ProfitFlow",
+    "primaryNavAriaLabel": "Urambazaji mkuu",
+    "mobileNavAriaLabel": "Urambazaji wa simu",
+    "openNav": "Fungua urambazaji",
+    "closeNav": "Funga urambazaji",
+    "languageSwitcherLabel": "Chagua lugha"
+  },
+  "hero": {
+    "badge": "Programu bora ya uendeshaji kwa timu zenye malengo",
+    "title": "Simamia biashara yako kwa ujasiri.",
+    "subtitle": "Fuatilia mauzo, hisa, matumizi, wateja, wafanyakazi, ripoti na malipo kutoka jukwaa moja lenye akili.",
+    "ctaTrial": "Anza Jaribio Bila Malipo",
+    "ctaDemo": "Tazama Onyesho",
+    "ctaApk": "Pakua APK",
+    "trust1": "Uonekano wa moja kwa moja",
+    "trust2": "Udhibiti wa hisa",
+    "trust3": "Malipo na ripoti",
+    "statSalesToday": "Mauzo leo",
+    "statStockAlerts": "Tahadhari za hisa",
+    "statGrowth": "Ukuaji",
+    "workspaceTitle": "Nafasi ya Kazi ya ProfitFlow",
+    "workspaceSubtitle": "Muhtasari wa uendeshaji",
+    "live": "Moja kwa moja",
+    "revenueMonth": "Mapato mwezi huu",
+    "inventoryHealth": "Hali ya hisa",
+    "lowStockRisk": "Hatari ya hisa kidogo",
+    "pendingApprovals": "Idhini zinazosubiri",
+    "insight247": "Maarifa masaa 24/7",
+    "secureOperations": "Uendeshaji salama",
+    "logoAlt": "Nembo ya ProfitFlow"
+  },
+  "common": {
+    "openingProfitFlow": "Inafungua ProfitFlow…"
+  },
+  "footer": {
+    "tagline": "Programu bora ya uendeshaji kwa biashara za rejareja, jumla, na zinazokua barani Afrika.",
+    "socialAriaLabel": "Mitandao ya kijamii",
+    "product": "Bidhaa",
+    "company": "Kampuni",
+    "legal": "Sheria",
+    "copyright": "© 2026 ProfitFlow. Haki zote zimehifadhiwa."
+  }
+}

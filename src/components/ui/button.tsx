@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/utils/cn";
 import { externalLinks } from "@/config/external-links";
 import { WebAppLink } from "@/components/ui/web-app-link";

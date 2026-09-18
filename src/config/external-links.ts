@@ -33,4 +33,5 @@ export const externalLinks = Object.freeze({
   webAppPasswordRecovery: webAppRoute(webAppUrl, "/forgot-password"),
   supportEmail: `mailto:${SUPPORT_EMAIL}`,
   supportWhatsApp: `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}`,
+  androidApk: "/downloads/profitflow.apk",
 });

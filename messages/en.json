@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "title": "ProfitFlow | Business Management Software",
+    "description": "ProfitFlow is a premium SaaS platform for retail, wholesale, supermarkets, pharmacies, restaurants, and growing businesses across Africa.",
+    "ogDescription": "Manage sales, inventory, expenses, customers, employees, and business insights with ProfitFlow."
+  },
+  "layout": {
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "support": "Support",
+    "supportFaqs": "Support FAQs",
+    "login": "Login",
+    "getStarted": "Get Started",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "dataDeletion": "Data Deletion",
+    "cookies": "Cookie Policy",
+    "acceptableUse": "Acceptable Use",
+    "security": "Security",
+    "legalCenter": "Legal Center",
+    "homeAriaLabel": "ProfitFlow home",
+    "primaryNavAriaLabel": "Primary navigation",
+    "mobileNavAriaLabel": "Mobile navigation",
+    "openNav": "Open navigation",
+    "closeNav": "Close navigation",
+    "languageSwitcherLabel": "Select language"
+  },
+  "hero": {
+    "badge": "Premium operating software for ambitious teams",
+    "title": "Manage your business with confidence.",
+    "subtitle": "Track sales, inventory, expenses, customers, employees, reports and payments from one intelligent platform.",
+    "ctaTrial": "Start Free Trial",
+    "ctaDemo": "Watch Demo",
+    "ctaApk": "Download APK",
+    "trust1": "Real-time visibility",
+    "trust2": "Inventory control",
+    "trust3": "Payments & reports",
+    "statSalesToday": "Sales today",
+    "statStockAlerts": "Stock alerts",
+    "statGrowth": "Growth",
+    "workspaceTitle": "ProfitFlow Workspace",
+    "workspaceSubtitle": "Operations overview",
+    "live": "Live",
+    "revenueMonth": "Revenue this month",
+    "inventoryHealth": "Inventory health",
+    "lowStockRisk": "Low stock risk",
+    "pendingApprovals": "Pending approvals",
+    "insight247": "24/7 insight",
+    "secureOperations": "Secure operations",
+    "logoAlt": "ProfitFlow icon"
+  },
+  "common": {
+    "openingProfitFlow": "Opening ProfitFlow…"
+  },
+  "footer": {
+    "tagline": "Premium operating software for modern retail, wholesale, and growing businesses across Africa.",
+    "socialAriaLabel": "Social media",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "copyright": "© 2026 ProfitFlow. All rights reserved."
+  }
+}

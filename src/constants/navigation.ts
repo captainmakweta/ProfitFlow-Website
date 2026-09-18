@@ -2,49 +2,49 @@ import type { FooterGroup, NavItem } from "@/types/navigation";
 import { externalLinks } from "@/config/external-links";
 
 export const primaryNavigation: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Features", href: "/features" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Support", href: "/support" },
-  { label: "Login", href: externalLinks.webApp },
+  { labelKey: "home", href: "/" },
+  { labelKey: "features", href: "/features" },
+  { labelKey: "pricing", href: "/pricing" },
+  { labelKey: "about", href: "/about" },
+  { labelKey: "contact", href: "/contact" },
+  { labelKey: "support", href: "/support" },
+  { labelKey: "login", href: externalLinks.webApp },
 ];
 
 export const footerNavigation: FooterGroup[] = [
   {
-    title: "Product",
+    titleKey: "product",
     links: [
-      { label: "Features", href: "/features" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Support", href: "/support" },
-      { label: "Support FAQs", href: "/support/faq" },
-      { label: "Login", href: externalLinks.webApp },
+      { labelKey: "features", href: "/features" },
+      { labelKey: "pricing", href: "/pricing" },
+      { labelKey: "support", href: "/support" },
+      { labelKey: "supportFaqs", href: "/support/faq" },
+      { labelKey: "login", href: externalLinks.webApp },
     ],
   },
   {
-    title: "Company",
+    titleKey: "company",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-      { label: "Privacy Policy", href: "/privacy" },
+      { labelKey: "about", href: "/about" },
+      { labelKey: "contact", href: "/contact" },
+      { labelKey: "privacyPolicy", href: "/privacy" },
     ],
   },
   {
-    title: "Legal",
+    titleKey: "legal",
     links: [
-      { label: "Terms & Conditions", href: "/terms" },
-      { label: "Data Deletion", href: "/data-deletion" },
-      { label: "Cookie Policy", href: "/cookies" },
-      { label: "Acceptable Use", href: "/acceptable-use" },
-      { label: "Security", href: "/security" },
+      { labelKey: "terms", href: "/terms" },
+      { labelKey: "dataDeletion", href: "/data-deletion" },
+      { labelKey: "cookies", href: "/cookies" },
+      { labelKey: "acceptableUse", href: "/acceptable-use" },
+      { labelKey: "security", href: "/security" },
     ],
   },
 ];
 
 export const legalNavigation = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms & Conditions", href: "/terms" },
-  { label: "Data Deletion", href: "/data-deletion" },
-  { label: "Legal Center", href: "/legal" },
+  { labelKey: "privacyPolicy", href: "/privacy" },
+  { labelKey: "terms", href: "/terms" },
+  { labelKey: "dataDeletion", href: "/data-deletion" },
+  { labelKey: "legalCenter", href: "/legal" },
 ];
