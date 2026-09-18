@@ -3,7 +3,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
 
 const localeLabels: Record<string, string> = {
   sw: "SW",
@@ -13,12 +12,11 @@ const localeLabels: Record<string, string> = {
 export function LanguageSwitcher({ variant = "desktop" }: { variant?: "desktop" | "mobile" }) {
   const locale = useLocale();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const router = useRouter();
   const t = useTranslations("nav");
 
   function switchTo(nextLocale: string) {
-    const query = searchParams.toString();
+    const query = window.location.search.replace(/^\?/, "");
     const href = query ? `${pathname}?${query}` : pathname;
     router.replace(href, { locale: nextLocale });
   }
