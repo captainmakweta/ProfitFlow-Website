@@ -41,7 +41,7 @@ const allFaqs: FaqItem[] = [
   {
     id: "works-offline",
     question: "Does ProfitFlow work offline?",
-    answer: "Yes. ProfitFlow features full offline register support with encrypted local database caching. All sales and transactions made offline automatically sync to the cloud when internet is restored.",
+    answer: "ProfitFlow is a cloud-based app and works best with an internet connection, because your records are stored in the cloud. Contact support if you have questions about using ProfitFlow with a weak or unreliable connection.",
   },
   {
     id: "data-secure",
@@ -81,7 +81,7 @@ const allFaqs: FaqItem[] = [
   {
     id: "export-reports",
     question: "Can I export reports?",
-    answer: "Yes. You can export comprehensive Profit & Loss statements, sales trend summaries, inventory valuation logs, and tax statements to Excel or PDF format.",
+    answer: "ProfitFlow includes Profit & Loss, sales, stock, purchases, expenses, customer and employee reports. Receipts can be printed or saved as PDF. Contact support if you need a specific export format.",
   },
   {
     id: "print-receipts",

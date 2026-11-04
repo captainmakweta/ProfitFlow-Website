@@ -8,7 +8,6 @@ import {
   Target,
   Eye,
   ShieldCheck,
-  Zap,
   Lock,
   RefreshCw,
   Users,
@@ -71,10 +70,9 @@ const valuesData = [
 
 const whyChooseItems = [
   { label: "Modern Interface", icon: Sparkles, desc: "Clean, fast, and effortless UX" },
-  { label: "Cloud Synchronization", icon: RefreshCw, desc: "Real-time multi-device telemetry" },
-  { label: "Offline Support", icon: Zap, desc: "Full register capability without internet" },
-  { label: "Secure Authentication", icon: Lock, desc: "Biometric & role-based logins" },
-  { label: "Business Reports", icon: BarChart3, desc: "Automated P&L & tax exports" },
+  { label: "Cloud Synchronization", icon: RefreshCw, desc: "Access your records from multiple devices" },
+  { label: "Secure Authentication", icon: Lock, desc: "Role-based access and optional app lock" },
+  { label: "Business Reports", icon: BarChart3, desc: "Profit & loss and business reports" },
   { label: "Multi-device Access", icon: Smartphone, desc: "Phone, tablet, and laptop sync" },
   { label: "Fast Performance", icon: Server, desc: "High-speed database engine" },
   { label: "Scalable Architecture", icon: Building2, desc: "Multi-branch & warehouse ready" },
@@ -236,7 +234,7 @@ export function AboutContentSection() {
               ProfitFlow was created to solve these exact operational struggles. We engineered a sleek, cloud-powered business management platform that works seamlessly online and offline across mobile phones, tablets, and computers.
             </p>
             <p>
-              By unifying inventory tracking, point-of-sale checkouts, supplier management, expense categorization, employee attendance, and business analytics into one modern application, ProfitFlow gives business leaders total clarity and control over their finances.
+              By unifying inventory tracking, point-of-sale checkouts, supplier management, expense categorization, employee management, and business reports into one modern application, ProfitFlow gives business leaders total clarity and control over their finances.
             </p>
             <p>
               Looking forward, our vision is to continuously refine and expand ProfitFlow, delivering effortless cloud tools that enable ambitious entrepreneurs to scale faster and with complete confidence.

@@ -24,8 +24,8 @@ export default function ContactPage() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "ProfitFlow",
-    url: "https://profitflow.co.tz",
-    email: "profitflow.support@gmail.com",
+    url: "https://profitflowafrica.com",
+    email: "support@profitflowafrica.com",
     sameAs: [
       "https://instagram.com/officialprofitflow",
       "https://threads.net/@officialprofitflow",
@@ -37,7 +37,7 @@ export default function ContactPage() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "profitflow.support@gmail.com",
+      email: "support@profitflowafrica.com",
       telephone: "+255747461440",
       availableLanguage: ["English", "Swahili"],
       hoursAvailable: {

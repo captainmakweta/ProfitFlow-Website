@@ -65,10 +65,10 @@ const screens: ProductScreen[] = [
   {
     id: "products",
     title: "Products",
-    description: "Keep product details, prices, quantities, and barcodes organized in one catalog.",
+    description: "Keep product details, prices, and quantities organized in one catalog.",
     image: "/assets/screenshots/inventory products.png",
     alt: "ProfitFlow product inventory list with product details and quantities",
-    benefits: ["Central product catalog", "Consistent pricing", "Barcode-ready records"],
+    benefits: ["Central product catalog", "Consistent pricing", "Product categories"],
   },
   {
     id: "customers",

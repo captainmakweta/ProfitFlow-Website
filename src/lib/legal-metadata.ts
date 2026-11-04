@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { LegalDocumentData } from "@/data/legal-documents";
 
-const siteUrl = "https://profitflow.co.tz";
+const siteUrl = "https://profitflowafrica.com";
 
 export function legalMetadata(document: LegalDocumentData): Metadata {
   const url = `${siteUrl}/${document.slug}`;

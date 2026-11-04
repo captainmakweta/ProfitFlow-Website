@@ -19,8 +19,8 @@ export function LegalLayout({ document }: { document: LegalDocumentData }) {
     name: document.title,
     description: document.description,
     dateModified: "2026-07-29",
-    isPartOf: { "@type": "WebSite", name: "ProfitFlow", url: "https://profitflow.co.tz" },
-    publisher: { "@type": "Organization", name: "ProfitFlow", email: "profitflow.support@gmail.com" },
+    isPartOf: { "@type": "WebSite", name: "ProfitFlow", url: "https://profitflowafrica.com" },
+    publisher: { "@type": "Organization", name: "ProfitFlow", email: "support@profitflowafrica.com" },
   };
 
   return (

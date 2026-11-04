@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/auth/", "/reset-password", "/session-expired", "/account-locked"],
+      disallow: ["/auth/", "/login", "/register", "/forgot-password", "/reset-password", "/verify-email", "/email-sent", "/session-expired", "/account-locked", "/sw/login", "/sw/register", "/sw/forgot-password", "/sw/reset-password", "/sw/verify-email", "/sw/email-sent", "/sw/session-expired", "/sw/account-locked", "/sw/auth/"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

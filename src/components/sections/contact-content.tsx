@@ -12,18 +12,32 @@ import { Button } from "@/components/ui/button";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/utils/cn";
 import { externalLinks } from "@/config/external-links";
+import { CONTACT_EMAILS } from "@/constants/site";
 
 type FieldName = "fullName" | "businessName" | "email" | "phone" | "subject" | "message";
 type FormValues = Record<FieldName, string>;
 type FormErrors = Partial<Record<FieldName, string>>;
 type Status = "idle" | "loading" | "success" | "error";
 
-const supportEmail = "profitflow.support@gmail.com";
+const supportEmail = CONTACT_EMAILS.support;
+
+/** Each subject goes to the mailbox that owns that topic. */
+const subjectMailbox: Record<string, string> = {
+  "General Question": CONTACT_EMAILS.hello,
+  "Technical Support": CONTACT_EMAILS.support,
+  "Billing & Subscription": CONTACT_EMAILS.billing,
+  "Report a Bug": CONTACT_EMAILS.support,
+  "Feature Request": CONTACT_EMAILS.hello,
+  "Business Partnership": CONTACT_EMAILS.hello,
+  "Privacy Request": CONTACT_EMAILS.privacy,
+  "Security Report": CONTACT_EMAILS.security,
+  Other: CONTACT_EMAILS.hello,
+};
 const whatsappNumber = "+255 747 461 440";
 const whatsappUrl = "https://wa.me/255747461440";
 const messageLimit = 1200;
 const initialValues: FormValues = { fullName: "", businessName: "", email: "", phone: "", subject: "", message: "" };
-const subjects = ["General Question", "Technical Support", "Billing & Subscription", "Report a Bug", "Feature Request", "Business Partnership", "Other"];
+const subjects = ["General Question", "Technical Support", "Billing & Subscription", "Report a Bug", "Feature Request", "Business Partnership", "Privacy Request", "Security Report", "Other"];
 
 const supportOptions = [
   { icon: MessageCircle, title: "General Questions", description: "Learn how ProfitFlow can help you run a more efficient business.", action: "Ask a question", subject: "General Question" },
@@ -108,9 +122,8 @@ export function ContactContent() {
     if (Object.keys(next).length) { setStatus("error"); requestAnimationFrame(() => document.getElementById(Object.keys(next)[0])?.focus()); return; }
     setStatus("loading");
     try {
-      await new Promise((resolve) => window.setTimeout(resolve, 650));
       const body = [`Full Name: ${values.fullName}`, `Business Name: ${values.businessName || "Not provided"}`, `Email: ${values.email}`, `Phone: ${values.phone || "Not provided"}`, "", values.message].join("\n");
-      window.location.href = `mailto:${supportEmail}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${subjectMailbox[values.subject] ?? supportEmail}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
       setStatus("success");
       setValues(initialValues);
     } catch { setStatus("error"); }
@@ -143,7 +156,7 @@ export function ContactContent() {
         <motion.div {...reveal(.08)} id="contact-form" className="rounded-[2rem] border border-white/80 bg-gradient-to-br from-white/95 to-indigo-50/70 p-5 shadow-[var(--shadow-lg)] backdrop-blur-xl sm:p-8 lg:p-10">
           <span className="text-xs font-bold uppercase tracking-[.18em] text-[color:var(--primary)]">Send a message</span>
           <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">How can we help?</h2>
-          <p className="mt-2 text-sm leading-6 text-[color:var(--muted-foreground)]">Complete the form and your email app will open with a secure, pre-filled message.</p>
+          <p className="mt-2 text-sm leading-6 text-[color:var(--muted-foreground)]">Choose a subject and your email app will open with a pre-filled message addressed to the right ProfitFlow mailbox. Nothing is sent until you press send in your email app.</p>
           <form noValidate onSubmit={submit} aria-busy={status === "loading"} className="mt-8 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField id="fullName" label="Full Name" autoComplete="name" value={values.fullName} error={errors.fullName} onChange={(value) => update("fullName", value)} />

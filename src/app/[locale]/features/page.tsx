@@ -50,13 +50,13 @@ export default function FeaturesPage() {
       {/* Feature 1: Inventory */}
       <FeatureSection
         title="Inventory Management"
-        description="Keep complete control of your stock levels with real-time inventory tracking. Get automatic alerts for low stock, manage multiple warehouses, and prevent stockouts that lose you sales."
+        description="Keep complete control of your stock levels with real-time inventory tracking. Get low-stock alerts and keep stock organized across your branches to help prevent stockouts."
         benefits={[
-          "Real-time stock tracking across all locations",
-          "Automated low stock and reorder alerts",
-          "Barcode scanning and SKU management",
-          "Multiple warehouse and multi-branch support",
-          "Batch and expiry date tracking",
+          "Live stock levels across your business",
+          "Low-stock alerts",
+          "Product catalog with categories and bulk stock import",
+          "Multi-branch support",
+          "Stock movement history",
         ]}
         imagePosition="right"
         accentColor="from-[#5B5BD6]"
@@ -84,11 +84,10 @@ export default function FeaturesPage() {
         title="Expense Tracking"
         description="Monitor business spending in one place. Categorize expenses, track supplier costs, and review spending patterns to improve cost control."
         benefits={[
-          "Automatic expense categorization",
-          "Digital receipt records and supporting notes",
-          "Supplier payment tracking and schedules",
-          "Expense budgeting and real-time alerts",
-          "Cost analysis and tax deduction reports",
+          "Expense categories",
+          "Expense records with supporting details",
+          "Supplier purchases and balances",
+          "Expense reports",
         ]}
         imagePosition="right"
         accentColor="from-[#f59e0b]"
@@ -114,13 +113,12 @@ export default function FeaturesPage() {
       {/* Feature 5: Employees */}
       <FeatureSection
         title="Employee Management"
-        description="Manage your team efficiently with comprehensive employee management tools. Track shifts, manage attendance, calculate payroll, and maintain employee records all in one place."
+        description="Manage your team efficiently with comprehensive employee management tools. Add staff accounts, control what each person can access, and track staff sales performance and commissions."
         benefits={[
-          "Shift scheduling and automated roster manager",
-          "Attendance and staff activity tracking",
-          "Employee records and role-based access",
-          "Leave management and holiday requests",
-          "Staff sales performance tracking and commission calculations",
+          "Employee accounts and records",
+          "Role-based access and permissions",
+          "Staff sales performance reports",
+          "Commission settings",
         ]}
         imagePosition="right"
         accentColor="from-[#ef4444]"
@@ -143,16 +141,15 @@ export default function FeaturesPage() {
         mockupNode={<ReportsMockup />}
       />
 
-      {/* Feature 7: Business Insights & Telemetry */}
+      {/* Feature 7: Business Insights & Reports */}
       <FeatureSection
-        title="Business Insights & Telemetry"
-        description="Monitor business performance across all branches with automated sales summaries, profit margin tracking, inventory velocity alerts, and financial overviews."
+        title="Business Insights & Reports"
+        description="Monitor business performance across all branches with sales summaries, profit and loss reporting, stock reports, and business health insights."
         benefits={[
-          "Real-time gross margin & net profit calculations",
-          "Fast-moving SKU velocity and reorder metrics",
-          "Peak store traffic & sales hour identification",
-          "Expense visibility and cost management",
-          "Multi-branch growth telemetry & store comparison",
+          "Profit and loss reporting",
+          "Sales, stock, purchases and expenses reports",
+          "Customer and employee reports",
+          "Business health insights",
         ]}
         imagePosition="right"
         accentColor="from-[#5B5BD6]"
@@ -175,13 +172,12 @@ export default function FeaturesPage() {
         mockupNode={<PaymentsMockup />}
       />
 
-      {/* Feature 9: Cloud Sync & Offline Support */}
+      {/* Feature 9: Cloud Sync & Multi-Device Access */}
       <FeatureSection
-        title="Cloud Sync & Offline Support"
-        description="Keep supported workflows usable during connection interruptions, then synchronize eligible records when connectivity returns."
+        title="Cloud Sync & Multi-Device Access"
+        description="Your business records are stored in the cloud and available on your devices when you sign in."
         benefits={[
-          "Offline-friendly sales and register workflows",
-          "Background sync when connection resumes",
+          "Data stored in the cloud",
           "Cloud synchronization for supported business records",
           "Multi-device synchronization across branches",
           "Secure authentication and access controls",

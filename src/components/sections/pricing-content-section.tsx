@@ -68,7 +68,6 @@ const comparisonFeatures = [
   "Reports",
   "Cloud Sync",
   "Notifications",
-  "Offline Support",
   "Future Updates",
 ];
 

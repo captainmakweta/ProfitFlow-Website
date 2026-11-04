@@ -1,3 +1,5 @@
+import { CONTACT_EMAILS } from "@/constants/site";
+
 export type LegalSectionData = {
   id: string;
   title: string;
@@ -16,8 +18,10 @@ export type LegalDocumentData = {
   lastUpdated: string;
   sections: LegalSectionData[];
 };
+const supportEmail = CONTACT_EMAILS.support;
 
-const supportEmail = "profitflow.support@gmail.com";
+const privacyEmail = CONTACT_EMAILS.privacy;
+const securityEmail = CONTACT_EMAILS.security;
 
 export const legalDocuments: Record<LegalDocumentData["slug"], LegalDocumentData> = {
   privacy: {
@@ -36,7 +40,7 @@ export const legalDocuments: Record<LegalDocumentData["slug"], LegalDocumentData
       { id: "rights", title: "Your rights and choices", paragraphs: ["Depending on your location and applicable law, you may have rights to request access, correction, deletion, restriction, or a copy of certain personal information, and to object to some processing. We may need to verify your identity before completing a request."], bullets: ["Update available profile and business information through your account.", "Request account or personal-data deletion using our Data Deletion process.", "Manage browser cookies and permissions through your browser settings.", "Contact us to ask a privacy question or exercise an applicable right."] },
       { id: "third-parties", title: "Third-party services", paragraphs: ["We may use service providers for hosting, authentication, communications, payments, diagnostics, and other operational functions. These providers may process information on our behalf under their own contractual and legal obligations. Links to third-party websites are governed by those parties’ policies, not this Policy."] },
       { id: "transfers", title: "International transfers", paragraphs: ["Because ProfitFlow is cloud-based and may use providers operating in multiple countries, information may be processed outside the country where it was collected. Where applicable, we will use lawful transfer mechanisms and reasonable safeguards for such transfers."] },
-      { id: "contact", title: "Contact us", paragraphs: [`For privacy questions or requests, email ${supportEmail}. Please do not include passwords, payment credentials, or other highly sensitive information in your message.`] },
+      { id: "contact", title: "Contact us", paragraphs: [`For privacy questions or requests, email ${privacyEmail}. Please do not include passwords, payment credentials, or other highly sensitive information in your message.`] },
     ],
   },
   terms: {
@@ -69,12 +73,12 @@ export const legalDocuments: Record<LegalDocumentData["slug"], LegalDocumentData
     lastUpdated: "July 29, 2026",
     sections: [
       { id: "before-request", title: "Before you request deletion", paragraphs: ["Account deletion is intended to be permanent. Before submitting a request, export any records you are required to retain and resolve outstanding subscription or account-administration matters. Deleting the app from a device does not delete your account."] },
-      { id: "request-process", title: "Request account deletion", steps: ["Contact ProfitFlow Support by email or WhatsApp.", `Use the email connected to your ProfitFlow account when emailing ${supportEmail}.`, "State the business name and clearly request account deletion.", "Complete identity and authority verification when requested. Never send your password.", "Receive confirmation after the verified request has been processed."] },
+      { id: "request-process", title: "Request account deletion", steps: ["Contact ProfitFlow Support by email or WhatsApp.", `Use the email connected to your ProfitFlow account when emailing ${privacyEmail}.`, "State the business name and clearly request account deletion.", "Complete identity and authority verification when requested. Never send your password.", "Receive confirmation after the verified request has been processed."] },
       { id: "what-is-deleted", title: "Information covered by deletion", bullets: ["User profile", "Business profile", "Products and inventory", "Sales records", "Customer and supplier information", "Employee records", "Expense records", "Uploaded files and images", "Associated application data"] },
       { id: "limited-retention", title: "Limited information we may retain", paragraphs: ["Limited information may be retained when reasonably required for legal obligations, fraud prevention, security investigations, payment reconciliation, or enforcing agreements. Residual copies may remain temporarily in protected backups until normal backup rotation completes."] },
       { id: "timeline", title: "Processing period", paragraphs: ["We will process verified deletion requests within a reasonable period, subject to applicable legal and operational requirements. The completion time may depend on identity verification, account complexity, backup cycles, and lawful retention requirements."] },
       { id: "faq", title: "Frequently asked questions", faqs: [{ question: "Does uninstalling the app delete my data?", answer: "No. Uninstalling removes the app from your device but does not close your ProfitFlow account." }, { question: "Can I delete only some information?", answer: "You may ask support about correcting or removing specific personal information. Some business records may need to remain for operational or legal reasons." }, { question: "Can a staff member delete a business workspace?", answer: "Deletion of shared business data requires verification that the requester has sufficient authority for that workspace." }, { question: "Can deletion be reversed?", answer: "Completed deletion may not be reversible. Export required records before confirming your request." }] },
-      { id: "contact", title: "Contact Support", paragraphs: [`Start a deletion request or ask a question at ${supportEmail}.`] },
+      { id: "contact", title: "Contact Support", paragraphs: [`Start a deletion request or ask a question at ${privacyEmail}.`] },
     ],
   },
   cookies: {
@@ -90,7 +94,7 @@ export const legalDocuments: Record<LegalDocumentData["slug"], LegalDocumentData
       { id: "analytics", title: "Analytics cookies", paragraphs: ["The current marketing website does not declare optional analytics cookies. If analytics are implemented, this Policy will identify the provider, purpose, duration, and available consent controls before we describe them as active."] },
       { id: "management", title: "How to manage cookies", bullets: ["Use your browser settings to view, block, or delete cookies and site data.", "Use any consent controls displayed by ProfitFlow for optional technologies.", "Remember that clearing storage may sign you out and reset preferences.", "Review your browser’s help documentation for device-specific instructions."] },
       { id: "updates", title: "Policy updates", paragraphs: ["We will update this page when the website’s use of cookies or similar technologies materially changes. The last-updated date shows the most recent revision."] },
-      { id: "contact", title: "Contact", paragraphs: [`Questions about browser storage may be sent to ${supportEmail}.`] },
+      { id: "contact", title: "Contact", paragraphs: [`Questions about browser storage may be sent to ${privacyEmail}.`] },
     ],
   },
   security: {
@@ -106,7 +110,7 @@ export const legalDocuments: Record<LegalDocumentData["slug"], LegalDocumentData
       { id: "access-controls", title: "Access controls", paragraphs: ["Access should follow least-privilege principles so users and authorized personnel can reach only the systems and information required for their responsibilities. Permissions and administrative access should be reviewed as the service evolves."] },
       { id: "backups", title: "Backups and recovery", paragraphs: ["Business continuity and backup arrangements depend on the production infrastructure in use. ProfitFlow does not promise a specific backup frequency or recovery objective on this page until those controls are operationally verified. Customers should retain exports or independent records where available and appropriate."] },
       { id: "development", title: "Secure development practices", bullets: ["Review changes before production release.", "Keep supported dependencies current based on risk.", "Validate inputs and apply secure framework defaults.", "Limit exposure of secrets and sensitive configuration.", "Investigate reported vulnerabilities and security events."] },
-      { id: "disclosure", title: "Responsible disclosure", paragraphs: [`If you believe you found a security vulnerability, email ${supportEmail} with a clear description, affected URL or feature, and safe reproduction steps. Do not access other users’ data, disrupt the service, or publicly disclose an unresolved issue.`, "We will review good-faith reports and respond based on severity and available information. This page does not establish a bug-bounty program or promise payment."] },
+      { id: "disclosure", title: "Responsible disclosure", paragraphs: [`If you believe you found a security vulnerability, email ${securityEmail} with a clear description, affected URL or feature, and safe reproduction steps. Do not access other users’ data, disrupt the service, or publicly disclose an unresolved issue.`, "We will review good-faith reports and respond based on severity and available information. This page does not establish a bug-bounty program or promise payment."] },
       { id: "shared-responsibility", title: "Your security responsibilities", bullets: ["Protect account credentials and devices.", "Grant workspace access only to trusted people.", "Remove access when a person no longer needs it.", "Review unusual account activity and report concerns promptly.", "Do not send passwords or payment credentials to support."] },
     ],
   },

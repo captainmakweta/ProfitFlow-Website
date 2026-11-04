@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { CONTACT_EMAILS } from "@/constants/site";
 import { footerNavigation, legalNavigation } from "@/constants/navigation";
 import { SOCIAL_URLS } from "@/constants/site";
 import { externalLinks } from "@/config/external-links";
@@ -35,6 +36,11 @@ export function SiteFooter() {
             </div>
             <p className="max-w-md text-sm leading-7 text-slate-400">
               {tFooter("tagline")}
+            </p>
+            <p className="mt-4 text-sm">
+              <a href={externalLinks.supportEmail} className="text-slate-300 underline-offset-4 transition hover:text-white hover:underline">
+                {CONTACT_EMAILS.support}
+              </a>
             </p>
             <nav aria-label={tFooter("socialAriaLabel")} className="mt-6 flex flex-wrap gap-3">
               {socialLinks.map(([label, href]) => (

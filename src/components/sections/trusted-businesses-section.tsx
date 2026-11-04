@@ -38,7 +38,7 @@ const benefitCards: BenefitCard[] = [
   },
   {
     title: "Reduce Inventory Mistakes",
-    description: "Automatically track low stock thresholds, prevent costly stockouts, and scan barcodes.",
+    description: "Automatically track low stock thresholds, prevent costly stockouts, and keep stock organized.",
     icon: PackageCheck,
     gradient: "from-indigo-500 to-purple-600",
   },
@@ -94,9 +94,9 @@ const statItems = [
     icon: RefreshCw,
   },
   {
-    value: "Offline",
-    label: "Offline-Friendly",
-    description: "Supports work during connection interruptions",
+    value: "Cloud",
+    label: "Cloud-Based",
+    description: "Access your records from your devices",
     icon: WifiOff,
   },
   {

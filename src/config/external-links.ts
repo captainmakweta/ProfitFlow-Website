@@ -1,5 +1,5 @@
 const FALLBACK_WEB_APP_URL = "https://profitflow-27e52.web.app";
-const SUPPORT_EMAIL = "profitflow.support@gmail.com";
+const SUPPORT_EMAIL = "support@profitflowafrica.com";
 const SUPPORT_WHATSAPP_NUMBER = "255747461440";
 
 function validatedHttpsUrl(value: string | undefined, fallback: string): string {

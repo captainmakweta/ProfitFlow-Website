@@ -437,12 +437,12 @@ export function PaymentsMockup() {
 
       <div className="grid grid-cols-2 gap-3 mb-3">
         <div className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface-muted)] p-3 text-xs">
-          <span className="text-[color:var(--muted-foreground)]">Today&apos;s Transactions</span>
-          <p className="text-lg font-bold text-[color:var(--foreground)]">148 Cleared</p>
+          <span className="text-[color:var(--muted-foreground)]">Business records</span>
+          <p className="text-lg font-bold text-[color:var(--foreground)]">Cloud stored</p>
         </div>
         <div className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface-muted)] p-3 text-xs">
-          <span className="text-[color:var(--muted-foreground)]">Success Rate</span>
-          <p className="text-lg font-bold text-[color:var(--success)]">99.98%</p>
+          <span className="text-[color:var(--muted-foreground)]">Backup</span>
+          <p className="text-lg font-bold text-[color:var(--success)]">Cloud</p>
         </div>
       </div>
     </div>
@@ -459,7 +459,7 @@ export function CloudSyncMockup() {
             <CloudCheck size={20} />
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-[color:var(--foreground)]">Offline Support & Cloud Backup</h4>
+            <h4 className="text-sm font-semibold text-[color:var(--foreground)]">Cloud Backup</h4>
             <p className="text-xs text-[color:var(--muted-foreground)]">Protected business records</p>
           </div>
         </div>
@@ -473,8 +473,8 @@ export function CloudSyncMockup() {
           <div className="flex items-center gap-2.5">
             <RefreshCw size={16} className="text-sky-500 animate-spin" style={{ animationDuration: "6s" }} />
             <div>
-              <p className="font-semibold text-[color:var(--foreground)]">Offline Cache Engine</p>
-              <p className="text-[10px] text-[color:var(--muted-foreground)]">Zero transactions lost during network drop</p>
+              <p className="font-semibold text-[color:var(--foreground)]">Cloud Storage</p>
+              <p className="text-[10px] text-[color:var(--muted-foreground)]">Business records stored in the cloud</p>
             </div>
           </div>
           <span className="font-bold text-[color:var(--success)]">Active</span>

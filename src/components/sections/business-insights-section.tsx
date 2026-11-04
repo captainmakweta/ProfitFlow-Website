@@ -20,7 +20,7 @@ const insightsPillars = [
   {
     icon: FileText,
     title: "Business Reports",
-    description: "Automated Profit & Loss, Balance Sheets, and tax-ready cash flow statements",
+    description: "Profit & loss, sales, stock, purchases, expenses, customer and employee reports",
   },
   {
     icon: LineChart,
@@ -45,7 +45,7 @@ const insightsPillars = [
   {
     icon: Award,
     title: "Employee Performance",
-    description: "Measure register throughput, staff shift efficiency, and sales commissions",
+    description: "Review staff sales performance and commissions",
   },
   {
     icon: TrendingUp,
@@ -55,7 +55,7 @@ const insightsPillars = [
   {
     icon: DollarSign,
     title: "Financial Overview",
-    description: "Unified cash flow telemetry, net margins, and real-time bank reconciliation",
+    description: "Profit and loss overview and business health insights",
   },
 ];
 
@@ -120,7 +120,7 @@ export function BusinessInsightsSection() {
             variants={prefersReducedMotion ? {} : itemVariants}
             className="mt-6 text-lg leading-relaxed text-[color:var(--muted-foreground)] max-w-3xl mx-auto"
           >
-            Gain total operational clarity with automated financial reports, sales analytics, expense monitoring, and real-time performance telemetry designed for business owners.
+            Gain total operational clarity with automated financial reports, sales analytics, expense monitoring, and performance insights designed for business owners.
           </motion.p>
         </motion.div>
 

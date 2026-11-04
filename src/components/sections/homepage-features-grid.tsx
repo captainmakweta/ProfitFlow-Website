@@ -18,7 +18,7 @@ const homeFeatures = [
   {
     icon: Package,
     title: "Inventory Management",
-    description: "Real-time stock tracking, barcode scanning, multi-location warehouse management, and automated low-stock alerts.",
+    description: "Live stock levels, product categories, bulk stock import, multi-branch support, and low-stock alerts.",
     badge: "Real-Time Sync",
   },
   {
@@ -48,19 +48,19 @@ const homeFeatures = [
   {
     icon: Users2,
     title: "Employee Management",
-    description: "Staff shift scheduling, clock-in attendance tracking, role-based permissions, and commission calculations.",
+    description: "Employee accounts, role-based permissions, staff sales performance, and commission settings.",
     badge: "Team Management",
   },
   {
     icon: BarChart3,
     title: "Reports & Analytics",
-    description: "Comprehensive profit & loss summaries, sales performance trends, and tax-ready exportable financial reports.",
+    description: "Profit & loss summaries, sales, stock, purchases and expenses reports, and business health insights.",
     badge: "P&L Reports",
   },
   {
     icon: CloudCheck,
     title: "Cloud Backup",
-    description: "Cloud synchronization, multi-device access, and offline-friendly record handling for supported workflows.",
+    description: "Cloud synchronization and multi-device access to your business records.",
     badge: "Protected",
   },
 ];

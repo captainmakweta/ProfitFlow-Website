@@ -49,8 +49,8 @@ const securityCards: SecurityCard[] = [
     accent: "from-purple-500 to-pink-600",
   },
   {
-    title: "Offline Mode",
-    description: "Supported workflows can continue during connection interruptions and sync when the connection returns.",
+    title: "Cloud Storage",
+    description: "Business records are stored in the cloud so you can access them from your devices.",
     icon: WifiOff,
     accent: "from-cyan-500 to-blue-600",
   },
@@ -210,9 +210,9 @@ export function TrustSecuritySection() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 text-xs text-slate-300 font-semibold">
                       <WifiOff size={15} className="text-indigo-400" />
-                      <span>Offline-Friendly Workflows</span>
+                      <span>Cloud-stored records</span>
                     </div>
-                    <span className="text-xs font-mono font-bold text-emerald-400">Sync on reconnect</span>
+                    <span className="text-xs font-mono font-bold text-emerald-400">Cloud sync</span>
                   </div>
                   <p className="text-[11px] text-slate-400 mt-2">Supported records can be captured locally and synchronized when the network returns.</p>
                 </div>

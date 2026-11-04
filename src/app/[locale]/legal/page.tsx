@@ -6,11 +6,11 @@ import { legalCards } from "@/data/legal-documents";
 export const metadata: Metadata = {
   title: "Legal & Trust Center | ProfitFlow",
   description: "Learn how ProfitFlow protects your data, respects your privacy, and operates transparently.",
-  alternates: { canonical: "https://profitflow.co.tz/legal" },
+  alternates: { canonical: "https://profitflowafrica.com/legal" },
   openGraph: {
     title: "Legal & Trust Center | ProfitFlow",
     description: "Learn how ProfitFlow protects your data, respects your privacy, and operates transparently.",
-    url: "https://profitflow.co.tz/legal",
+    url: "https://profitflowafrica.com/legal",
     siteName: "ProfitFlow",
     type: "website",
   },
@@ -36,8 +36,8 @@ export default function LegalCenterPage() {
     "@type": "CollectionPage",
     name: "ProfitFlow Legal & Trust Center",
     description: "ProfitFlow policies, privacy information, security principles, and data controls.",
-    url: "https://profitflow.co.tz/legal",
-    isPartOf: { "@type": "WebSite", name: "ProfitFlow", url: "https://profitflow.co.tz" },
+    url: "https://profitflowafrica.com/legal",
+    isPartOf: { "@type": "WebSite", name: "ProfitFlow", url: "https://profitflowafrica.com" },
   };
 
   return (
@@ -74,7 +74,7 @@ export default function LegalCenterPage() {
           </div>
           <div className="mt-10 rounded-3xl border border-indigo-100 bg-indigo-50 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
             <div><h2 className="text-xl font-extrabold text-indigo-950">Need help understanding a policy?</h2><p className="mt-2 text-sm leading-6 text-indigo-900">Contact the official ProfitFlow support team for product and policy questions.</p></div>
-            <a href="mailto:profitflow.support@gmail.com" className="mt-5 inline-flex shrink-0 rounded-full bg-[color:var(--primary)] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] focus-visible:ring-offset-2 sm:mt-0">Email Support</a>
+            <a href="mailto:support@profitflowafrica.com" className="mt-5 inline-flex shrink-0 rounded-full bg-[color:var(--primary)] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] focus-visible:ring-offset-2 sm:mt-0">Email Support</a>
           </div>
         </div>
       </section>

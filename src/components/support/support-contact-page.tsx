@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { CONTACT_EMAILS } from "@/constants/site";
 import { CheckCircle2, Mail, MessageCircle, Send } from "lucide-react";
 import { SupportPageShell } from "./support-shared";
 
@@ -32,7 +33,7 @@ export function SupportContactPage() {
     }
     const body = `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`;
     setSent(true);
-    window.location.href = `mailto:profitflow.support@gmail.com?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:support@profitflowafrica.com?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
     setValues(empty);
   };
 
@@ -40,7 +41,15 @@ export function SupportContactPage() {
     <SupportPageShell title="Contact Support" description="Talk to a real person when the guides do not answer your question." related={["Troubleshooting common issues", "Resetting your password", "Managing your subscription"]} previous={{ title: "FAQs", href: "/support/faq" }}>
       <div className="grid gap-4 sm:grid-cols-2">
         <a href="https://wa.me/255747461440" target="_blank" rel="noreferrer" className="group rounded-3xl border border-[color:var(--border)] bg-gradient-to-br from-emerald-50 to-white p-6 shadow-[var(--shadow-md)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lg)]"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500 text-white"><MessageCircle size={22} /></span><span className="mt-5 block text-xs font-bold uppercase tracking-wider text-emerald-700">WhatsApp</span><span className="mt-1 block text-lg font-extrabold">+255 747 461 440</span><span className="mt-2 block text-sm text-[color:var(--muted-foreground)]">Chat with the support team during business hours.</span></a>
-        <a href="mailto:profitflow.support@gmail.com" className="group rounded-3xl border border-[color:var(--border)] bg-gradient-to-br from-indigo-50 to-white p-6 shadow-[var(--shadow-md)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lg)]"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[color:var(--primary)] text-white"><Mail size={22} /></span><span className="mt-5 block text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">Email</span><span className="mt-1 block break-all text-lg font-extrabold">profitflow.support@gmail.com</span><span className="mt-2 block text-sm text-[color:var(--muted-foreground)]">Send details and screenshots for more complex questions.</span></a>
+        <a href="mailto:support@profitflowafrica.com" className="group rounded-3xl border border-[color:var(--border)] bg-gradient-to-br from-indigo-50 to-white p-6 shadow-[var(--shadow-md)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lg)]"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[color:var(--primary)] text-white"><Mail size={22} /></span><span className="mt-5 block text-xs font-bold uppercase tracking-wider text-[color:var(--primary)]">Email</span><span className="mt-1 block break-all text-lg font-extrabold">support@profitflowafrica.com</span><span className="mt-2 block text-sm text-[color:var(--muted-foreground)]">Send details and screenshots for more complex questions.</span></a>
+      </div>
+      <div className="mt-4 rounded-3xl border border-[color:var(--border)] bg-white p-6 shadow-[var(--shadow-md)]">
+        <h2 className="text-lg font-extrabold">Other ProfitFlow mailboxes</h2>
+        <ul className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+          {([["Billing and subscriptions", CONTACT_EMAILS.billing], ["Privacy and data requests", CONTACT_EMAILS.privacy], ["Security reports", CONTACT_EMAILS.security], ["General enquiries", CONTACT_EMAILS.hello]] as const).map(([label, email]) => (
+            <li key={email}><span className="block text-[color:var(--muted-foreground)]">{label}</span><a href={`mailto:${email}`} className="break-all font-semibold text-[color:var(--primary)] hover:underline">{email}</a></li>
+          ))}
+        </ul>
       </div>
       <div className="mt-8 rounded-3xl border border-[color:var(--border)] bg-white p-6 shadow-[var(--shadow-md)] sm:p-8">
         <h2 className="text-2xl font-extrabold">Send a support request</h2>

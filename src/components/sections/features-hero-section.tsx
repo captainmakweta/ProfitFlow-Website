@@ -135,7 +135,7 @@ export function FeaturesHeroSection() {
 
             <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4">
               <div className="flex items-center justify-between text-xs text-[color:var(--muted-foreground)] font-medium mb-1">
-                <span>Cloud & Offline</span>
+                <span>Cloud</span>
                 <ShieldCheck size={16} className="text-[color:var(--success)]" />
               </div>
               <p className="text-xl sm:text-2xl font-bold text-[color:var(--foreground)]">Sync-ready</p>

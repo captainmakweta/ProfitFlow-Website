@@ -78,8 +78,8 @@ const features = [
   },
   {
     icon: Wifi,
-    title: "Offline Support",
-    description: "Work seamlessly even without internet connection",
+    title: "Cloud Access",
+    description: "Your records are stored in the cloud and available on your devices",
   },
   {
     icon: Bell,

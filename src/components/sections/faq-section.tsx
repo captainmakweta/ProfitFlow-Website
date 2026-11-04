@@ -14,7 +14,7 @@ const faqs = [
   {
     question: "Can I use ProfitFlow offline?",
     answer:
-      "Yes! ProfitFlow supports offline mode, allowing you to continue working even without an internet connection. Data syncs automatically when you're back online.",
+      "ProfitFlow is a cloud-based app and works best with an internet connection. Your records are stored in the cloud so you can access them from your devices.",
   },
   {
     question: "How secure is my data?",
@@ -29,7 +29,7 @@ const faqs = [
   {
     question: "How do Business Insights work in ProfitFlow?",
     answer:
-      "ProfitFlow automatically aggregates your sales, inventory, expense, and employee telemetry to give you clear financial reports, profit margin analyses, and low-stock alerts without manual calculation.",
+      "ProfitFlow automatically aggregates your sales, inventory, expense, and employee records to give you clear financial reports, profit margin analyses, and low-stock alerts without manual calculation.",
   },
   {
     question: "How much does ProfitFlow cost?",

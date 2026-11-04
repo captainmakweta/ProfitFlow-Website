@@ -4,7 +4,7 @@ import { SITE_URL } from "@/constants/site";
 const routes = ["", "/about", "/features", "/pricing", "/contact", "/support", "/support/faq", "/legal", "/privacy", "/terms", "/data-deletion", "/cookies", "/security", "/acceptable-use"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-07-29");
+  const lastModified = new Date("2026-11-04");
   return routes.map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified,

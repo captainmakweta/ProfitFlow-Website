@@ -1,6 +1,17 @@
-export const SITE_URL = "https://profitflow.co.tz";
+export const SITE_URL = "https://profitflowafrica.com";
 export const SITE_NAME = "ProfitFlow";
-export const SUPPORT_EMAIL = "profitflow.support@gmail.com";
+
+/** Official business mailboxes (profitflowafrica.com). */
+export const CONTACT_EMAILS = Object.freeze({
+  hello: "hello@profitflowafrica.com",
+  support: "support@profitflowafrica.com",
+  billing: "billing@profitflowafrica.com",
+  privacy: "privacy@profitflowafrica.com",
+  security: "security@profitflowafrica.com",
+  founder: "founder@profitflowafrica.com",
+});
+
+export const SUPPORT_EMAIL = CONTACT_EMAILS.support;
 
 export const SOCIAL_URLS = [
   "https://instagram.com/officialprofitflow",
