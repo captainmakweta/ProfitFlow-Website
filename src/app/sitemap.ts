@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/constants/site";
+import { supportCategories } from "@/data/support-categories";
 
-const routes = ["", "/about", "/features", "/pricing", "/contact", "/support", "/support/faq", "/legal", "/privacy", "/terms", "/data-deletion", "/cookies", "/security", "/acceptable-use"];
+const routes = ["", "/about", "/features", "/pricing", "/contact", "/support", "/support/faq", "/support/contact", "/legal", "/privacy", "/terms", "/data-deletion", "/cookies", "/security", "/acceptable-use", ...supportCategories.map((category) => `/support/${category.slug}`)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-11-04");

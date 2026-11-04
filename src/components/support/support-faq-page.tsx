@@ -15,7 +15,7 @@ export function SupportFaqPage() {
   const visible = useMemo(() => faqItems.filter((item) => (category === "All" || item.category === category) && `${item.question} ${item.answer}`.toLowerCase().includes(query.toLowerCase())), [category, query]);
 
   return (
-    <SupportPageShell title="Frequently Asked Questions" description="Fast, clear answers to the questions ProfitFlow customers ask most." related={["Getting started with ProfitFlow", "Keeping your account secure", "Contacting the support team"]} previous={{ title: "Troubleshooting", href: "/support/troubleshooting" }} next={{ title: "Contact Support", href: "/support/contact" }}>
+    <SupportPageShell title="Frequently Asked Questions" description="Fast, clear answers to the questions ProfitFlow customers ask most." previous={{ title: "Help & Support", href: "/support/help-and-support" }} next={{ title: "Contact Support", href: "/support/contact" }}>
       <div className="relative">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[color:var(--muted-foreground)]" size={18} />
         <label htmlFor="faq-search" className="sr-only">Search frequently asked questions</label>

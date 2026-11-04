@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight, BarChart3, Bell, Boxes, CheckCircle2, ChevronDown,
-  CircleUserRound, Contact, CreditCard, DollarSign, FileText, Gauge, Headphones,
-  LifeBuoy, Receipt, Rocket, SearchCheck, ShoppingCart,
+  ArrowRight, BarChart3, Boxes, CheckCircle2, ChevronDown,
+  CircleUserRound, Contact, CreditCard, DollarSign, Gauge, Headphones,
+  LifeBuoy, Rocket, SearchCheck, ShoppingCart,
   Store, Target, Truck, UserRoundCog, UsersRound, WalletCards, Wrench,
 } from "lucide-react";
 import { useState } from "react";
@@ -17,39 +17,35 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { Button } from "@/components/ui/button";
 import { externalLinks } from "@/config/external-links";
 
-const categoryIcons = [Rocket, CircleUserRound, Store, Boxes, ShoppingCart, Contact, Truck, UserRoundCog, DollarSign, BarChart3, CreditCard, Wrench];
+const categoryIcons = [Rocket, Store, Boxes, ShoppingCart, Contact, Truck, DollarSign, UserRoundCog, BarChart3, Target, CreditCard, CircleUserRound, Headphones];
 const quickActions = [
   { icon: Rocket, title: "Getting Started", description: "Set up ProfitFlow step by step.", href: "/support/getting-started" },
   { icon: WalletCards, title: "View Pricing", description: "Compare available subscription plans.", href: "/pricing" },
   { icon: Headphones, title: "Contact Support", description: "Reach the official ProfitFlow team.", href: "/contact" },
-  { icon: Wrench, title: "Report a Problem", description: "Get help with a technical issue.", href: "/support/troubleshooting" },
+  { icon: Wrench, title: "Report a Problem", description: "Get help with a technical issue.", href: "/support/help-and-support" },
 ];
 const journey = [
   ["Create your account", "Register with contact details you can access."],
-  ["Set up your business profile", "Add the details used across your workspace."],
+  ["Explore your Dashboard", "See sales, profit and stock health at a glance."],
   ["Add products and stock", "Create products and enter opening quantities."],
   ["Add customers and suppliers", "Organize the people your business works with."],
   ["Record your first sale", "Complete a sale and record its payment status."],
   ["Review your reports", "Use business records to understand performance."],
 ];
 const featureGuides = [
-  ["Dashboard", Gauge, "/support/getting-started"], ["Inventory", Boxes, "/support/inventory"],
+  ["Dashboard", Gauge, "/support/reports"], ["Inventory", Boxes, "/support/inventory"],
   ["Sales", ShoppingCart, "/support/sales"], ["Customers", UsersRound, "/support/customers"],
   ["Suppliers", Truck, "/support/suppliers"], ["Employees", UserRoundCog, "/support/employees"],
   ["Expenses", DollarSign, "/support/expenses"], ["Reports", BarChart3, "/support/reports"],
-  ["Notifications", Bell, "/support/business-setup"], ["Targets", Target, "/support/business-setup"],
-  ["Invoices", FileText, "/support/sales"], ["Receipts", Receipt, "/support/sales"],
-  ["Installment Sales", WalletCards, "/support/customers"], ["Credit Sales", CreditCard, "/support/customers"],
+  ["Targets", Target, "/support/targets"], ["Subscriptions", CreditCard, "/support/subscriptions"],
+  ["Credit Sales", WalletCards, "/support/sales"], ["Business Setup", Store, "/support/business-setup"],
 ] as const;
 const problems = [
-  ["Unable to sign in", "Check that your email and password are entered correctly. If the issue continues, reset your password or review the full sign-in guide.", "/support/account"],
-  ["Password reset email not received", "Check spam and verify that you entered the registered email. Delivery can take a few minutes; contact support if it still does not arrive.", "/support/account"],
-  ["Data is not synchronizing", "Confirm that your connection is stable and allow pending changes time to sync. Avoid repeating entries while synchronization is pending.", "/support/troubleshooting"],
-  ["Images are loading slowly", "Test another connection and reduce other network activity. Persistent delays may require device and connection details for diagnosis.", "/support/troubleshooting"],
-  ["Notifications are not appearing", "Review ProfitFlow notification preferences and your device permissions. Some device battery settings can delay alerts.", "/support/business-setup"],
-  ["Receipt or invoice is not printing", "Confirm that the printer is connected and selected. Remember: invoices can remain unpaid, while receipts confirm completed payment.", "/support/troubleshooting"],
-  ["Subscription appears inactive", "Confirm that payment completed and restart the app after reconnecting. Contact billing support if the status does not refresh.", "/support/subscriptions"],
-  ["App is running slowly", "Close unused apps, check available device storage, and use a stable connection. Support may need device details if performance remains poor.", "/support/troubleshooting"],
+  ["Unable to sign in", "Check that your email or phone number and password are entered correctly. If you still cannot sign in, contact support and do not send your password.", "/support/account"],
+  ["Data is not showing or updating", "ProfitFlow stores your records in the cloud, so check that your internet connection is working, then reopen the app and try again. Contact support if the problem continues.", "/support/help-and-support"],
+  ["Notifications are not appearing", "Check the notification settings inside ProfitFlow and your device's notification permission for the app.", "/support/help-and-support"],
+  ["Subscription appears inactive", "Confirm that your payment completed, then reopen the app. Contact billing support if the status does not update.", "/support/subscriptions"],
+  ["Something else is wrong", "Describe what you expected, what happened and which device you used, then contact support.", "/support/help-and-support"],
 ] as const;
 
 export function SupportHome() {

@@ -142,7 +142,7 @@ export function Helpful() {
   );
 }
 
-export function SupportPageShell({ title, description, children, related, previous, next }: { title: string; description: string; children: ReactNode; related: string[]; previous?: { title: string; href: string }; next?: { title: string; href: string } }) {
+export function SupportPageShell({ title, description, children, related = [], previous, next }: { title: string; description: string; children: ReactNode; related?: string[]; previous?: { title: string; href: string }; next?: { title: string; href: string } }) {
   const reduced = usePrefersReducedMotion();
   return (
     <div className="bg-[color:var(--background)]">
@@ -159,12 +159,12 @@ export function SupportPageShell({ title, description, children, related, previo
         <SupportSidebar />
         <div className="min-w-0">
           {children}
-          <section className="mt-12 border-t border-[color:var(--border)] pt-8">
+          {related.length > 0 && <section className="mt-12 border-t border-[color:var(--border)] pt-8">
             <h2 className="text-lg font-bold">Related articles</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {related.map((item) => <div key={item} className="rounded-2xl border border-[color:var(--border)] bg-white p-4 text-sm font-semibold shadow-[var(--shadow-sm)]">{item}</div>)}
             </div>
-          </section>
+          </section>}
           <nav aria-label="Previous and next pages" className="my-8 grid gap-3 sm:grid-cols-2">
             {previous ? <Link href={previous.href} className="rounded-2xl border border-[color:var(--border)] p-4 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"><span className="flex items-center gap-2 text-xs text-[color:var(--muted-foreground)]"><ArrowLeft size={14} />Previous</span><span className="mt-1 block font-bold">{previous.title}</span></Link> : <span />}
             {next && <Link href={next.href} className="rounded-2xl border border-[color:var(--border)] p-4 text-right transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"><span className="flex items-center justify-end gap-2 text-xs text-[color:var(--muted-foreground)]">Next<ArrowRight size={14} /></span><span className="mt-1 block font-bold">{next.title}</span></Link>}

@@ -8,7 +8,8 @@ export type SupportCategory = {
 
 export type SupportArticleSection = {
   heading: string;
-  body: string;
+  body?: string;
+  steps?: string[];
 };
 
 export type SupportArticle = {
@@ -24,4 +25,12 @@ export type SupportArticle = {
   popular: boolean;
   sections: SupportArticleSection[];
   relatedArticleSlugs: string[];
+};
+
+export type SupportFaq = {
+  id: string;
+  category: string;
+  categorySlug: string;
+  question: string;
+  answer: string;
 };
