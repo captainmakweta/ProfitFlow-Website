@@ -105,7 +105,7 @@ export function SupportBreadcrumbs({ current }: { current?: string }) {
 export function SupportSidebar() {
   const pathname = usePathname();
   return (
-    <aside className="lg:sticky lg:top-24 lg:self-start">
+    <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
       <div className="overflow-x-auto pb-2 lg:overflow-visible">
         <nav aria-label="Support categories" className="flex min-w-max gap-2 lg:min-w-0 lg:flex-col">
           {supportSections.map((section) => {
