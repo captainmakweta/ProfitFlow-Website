@@ -33,7 +33,7 @@ export const externalLinks = Object.freeze({
   webAppPasswordRecovery: webAppRoute(webAppUrl, "/forgot-password"),
   supportEmail: `mailto:${SUPPORT_EMAIL}`,
   supportWhatsApp: `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}`,
-  androidApk: "/downloads/ProfitFlow-1.0.10.apk",
+  androidApk: "https://github.com/captainmakweta/ProfitFlow-Website/releases/download/android-v1.0.10/ProfitFlow-1.0.10.apk",
   androidApkFileName: "ProfitFlow-1.0.10.apk",
   androidApkVersion: "1.0.10",
   androidApkSizeLabel: "114 MB",
