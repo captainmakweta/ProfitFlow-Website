@@ -121,7 +121,7 @@ const includedFeatures = [
 const faqItems = [
   {
     question: "Can I cancel anytime?",
-    answer: "Yes, absolutely. You can cancel your ProfitFlow subscription at any time directly from your dashboard with zero cancellation fees or penalties.",
+    answer: "Yes. Plans are prepaid and never renew automatically, so there are no cancellation fees or penalties. Your plan simply ends on its end date unless you choose to pay again.",
   },
   {
     question: "Is my data safe?",

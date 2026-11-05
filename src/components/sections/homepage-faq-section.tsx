@@ -71,7 +71,7 @@ const allFaqs: FaqItem[] = [
   {
     id: "cancel-anytime",
     question: "Can I cancel anytime?",
-    answer: "Yes. There are no lock-in contracts or cancellation penalties. You can cancel your subscription whenever you wish with complete peace of mind.",
+    answer: "Yes. Plans are prepaid and never renew automatically, so there is no lock-in and no cancellation penalty. Your plan simply ends on its end date unless you choose to pay again.",
   },
   {
     id: "auto-backup",
