@@ -57,13 +57,17 @@ export function HeroSection() {
               </Button>
               <a
                 href={externalLinks.androidApk}
-                download
+                download={externalLinks.androidApkFileName}
                 className="inline-flex min-w-[180px] items-center justify-center rounded-full border border-[color:var(--border)] bg-[color:var(--surface)] px-5 py-3 text-sm font-semibold text-[color:var(--foreground)] transition-[background-color,box-shadow,transform,color] duration-[var(--transition-base)] hover:border-[color:var(--primary)] hover:text-[color:var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] focus-visible:ring-offset-2"
               >
                 <Download size={16} className="mr-2" />
                 {t("ctaApk")}
               </a>
             </div>
+
+            <p className="mt-3 text-xs text-[color:var(--muted-foreground)]">
+              Android app version {externalLinks.androidApkVersion} · {externalLinks.androidApkSizeLabel}
+            </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-[color:var(--muted-foreground)]">
               {trustIndicators.map((item) => (
