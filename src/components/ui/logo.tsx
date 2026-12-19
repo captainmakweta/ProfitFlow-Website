@@ -30,7 +30,7 @@ export function Logo({
       />
       <span className="flex items-baseline gap-1">
         <span className={theme === "on-light" ? "text-slate-900" : "text-white"}>Profit</span>
-        <span className="bg-gradient-to-r from-sky-400 to-blue-700 bg-clip-text text-transparent">Flow</span>
+        <span className={theme === "on-light" ? "text-[color:var(--primary)]" : "text-green-500"}>Flow</span>
       </span>
     </span>
   );

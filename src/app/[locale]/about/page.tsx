@@ -1,27 +1,15 @@
+import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { AboutContentSection } from "@/components/sections/about-content-section";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = {
-  title: "About Us | ProfitFlow - Premium Business Management Software",
-  description: "Learn how ProfitFlow is modernizing business operations for ambitious teams across inventory, sales, expenses, and reporting.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About Us | ProfitFlow - Premium Business Management Software",
-    description: "Learn how ProfitFlow is modernizing business operations for ambitious teams across inventory, sales, expenses, and reporting.",
-    url: "/about",
-    siteName: "ProfitFlow",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "About Us | ProfitFlow - Premium Business Management Software",
-    description: "Learn how ProfitFlow is modernizing business operations for ambitious teams across inventory, sales, expenses, and reporting.",
-  },
-};
+type PageProps = { params: Promise<{ locale: string }> };
 
-export default function AboutPage() {
-  return (
-    <div className="min-h-screen bg-white">
-      <AboutContentSection />
-    </div>
-  );
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  return pageMetadata((await params).locale, "about");
+}
+
+export default async function Page({ params }: PageProps) {
+  setRequestLocale((await params).locale);
+  return <AboutContentSection />;
 }

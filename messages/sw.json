@@ -1,8 +1,20 @@
 {
   "metadata": {
-    "title": "ProfitFlow | Programu ya Usimamizi wa Biashara",
-    "description": "ProfitFlow ni jukwaa la kipekee la SaaS kwa maduka ya rejareja, jumla, supermarket, maduka ya dawa, mikahawa, na biashara zinazokua barani Afrika.",
-    "ogDescription": "Simamia mauzo, hisa, matumizi, wateja, wafanyakazi, na maarifa ya biashara na ProfitFlow."
+    "title": "ProfitFlow | Mauzo, hisa na matumizi ya duka lako",
+    "description": "ProfitFlow ni programu ya maduka na biashara za jumla. Rekodi mauzo, fuatilia hisa, madeni ya wateja na matumizi, na uone faida yako.",
+    "ogDescription": "Rekodi mauzo, fuatilia hisa, madeni ya wateja na matumizi, na uone faida yako.",
+    "features": {
+      "title": "Vipengele | ProfitFlow",
+      "description": "Kazi za ProfitFlow: mauzo, hisa, wateja na madeni, matumizi, wasambazaji, wafanyakazi, matawi na ripoti."
+    },
+    "pricing": {
+      "title": "Bei | ProfitFlow",
+      "description": "ProfitFlow ni TSh 10,000 kwa mwezi, na siku 14 za kujaribu bure. Vifurushi vyote vina vipengele sawa."
+    },
+    "about": {
+      "title": "Kuhusu Sisi | ProfitFlow",
+      "description": "ProfitFlow ni programu ya usimamizi wa biashara kwa maduka na biashara za jumla."
+    }
   },
   "layout": {
     "skipToContent": "Ruka hadi kwenye maudhui makuu"
@@ -32,38 +44,184 @@
     "languageSwitcherLabel": "Chagua lugha"
   },
   "hero": {
-    "badge": "Programu bora ya uendeshaji kwa timu zenye malengo",
-    "title": "Simamia biashara yako kwa ujasiri.",
-    "subtitle": "Fuatilia mauzo, hisa, matumizi, wateja, wafanyakazi, ripoti na malipo kutoka jukwaa moja lenye akili.",
-    "ctaTrial": "Anza Jaribio Bila Malipo",
-    "ctaDemo": "Tazama Onyesho",
+    "title": "Jua ulichouza, kilichobaki dukani na faida uliyopata.",
+    "subtitle": "ProfitFlow ni programu ya maduka na biashara za jumla. Rekodi mauzo, hisa, madeni ya wateja na matumizi kwa simu au kompyuta.",
+    "ctaTrial": "Anza kujaribu bure",
     "ctaApk": "Pakua APK",
-    "trust1": "Uonekano wa moja kwa moja",
-    "trust2": "Udhibiti wa hisa",
-    "trust3": "Malipo na ripoti",
-    "statSalesToday": "Mauzo leo",
-    "statStockAlerts": "Tahadhari za hisa",
-    "statGrowth": "Ukuaji",
-    "workspaceTitle": "Nafasi ya Kazi ya ProfitFlow",
-    "workspaceSubtitle": "Muhtasari wa uendeshaji",
-    "live": "Moja kwa moja",
-    "revenueMonth": "Mapato mwezi huu",
-    "inventoryHealth": "Hali ya hisa",
-    "lowStockRisk": "Hatari ya hisa kidogo",
-    "pendingApprovals": "Idhini zinazosubiri",
-    "insight247": "Maarifa masaa 24/7",
-    "secureOperations": "Uendeshaji salama",
-    "logoAlt": "Nembo ya ProfitFlow"
+    "apkNote": "Siku 14 bure, bila taarifa za malipo. Programu ya Android toleo {version}, {size}. Kwa iPhone au kompyuta, tumia kivinjari.",
+    "screenAlt": "Skrini ya Nyumbani ya ProfitFlow ikionyesha mauzo, faida ghafi na matumizi ya mwezi"
   },
   "common": {
     "openingProfitFlow": "Inafungua ProfitFlow…"
   },
   "footer": {
-    "tagline": "Programu bora ya uendeshaji kwa biashara za rejareja, jumla, na zinazokua barani Afrika.",
+    "tagline": "Mauzo, hisa, madeni na matumizi kwa maduka na biashara za jumla.",
     "socialAriaLabel": "Mitandao ya kijamii",
     "product": "Bidhaa",
     "company": "Kampuni",
     "legal": "Sheria",
     "copyright": "© 2026 ProfitFlow. Haki zote zimehifadhiwa."
+  },
+  "home": {
+    "screensTitle": "Unachokiona kwenye programu",
+    "screens": {
+      "sales": {
+        "title": "Mauzo",
+        "text": "Kila oda, nani amelipa na nani bado anadaiwa.",
+        "alt": "Skrini ya Mauzo yenye oda zilizolipwa, zisizolipwa na zilizorejeshwa"
+      },
+      "stock": {
+        "title": "Hisa",
+        "text": "Bidhaa zilizobaki, thamani yake na zinazokaribia kuisha.",
+        "alt": "Skrini ya Hisa yenye bidhaa, idadi na bei"
+      },
+      "expenses": {
+        "title": "Matumizi",
+        "text": "Kodi, usafiri na gharama nyingine, zikitolewa kwenye faida.",
+        "alt": "Skrini ya Matumizi yenye usafiri na kodi ya pango"
+      },
+      "reports": {
+        "title": "Ripoti",
+        "text": "Mauzo, faida ghafi, matumizi na faida halisi kwa kipindi chochote.",
+        "alt": "Skrini ya Ripoti yenye mauzo, faida, thamani ya bidhaa na shughuli"
+      }
+    },
+    "priceLine": "Baada ya siku za kujaribu, ProfitFlow ni TSh 10,000 kwa mwezi.",
+    "priceLink": "Ona bei zote",
+    "faqTitle": "Maswali ya kawaida",
+    "faq": [
+      {
+        "q": "Je, nahitaji kompyuta?",
+        "a": "Hapana. Unaweza kufanya kila kitu kwa simu ya Android. Pia unaweza kuingia kwa iPhone, tableti au kompyuta kupitia kivinjari, na utaona rekodi zilezile."
+      },
+      {
+        "q": "Je, nahitaji intaneti?",
+        "a": "ProfitFlow hufanya kazi vizuri zaidi ukiwa na intaneti, kwa sababu rekodi zako huhifadhiwa mtandaoni na kuonekana kwenye vifaa vyako vyote."
+      },
+      {
+        "q": "Je, wafanyakazi wangu wanaweza kuitumia?",
+        "a": "Ndiyo. Kila mfanyakazi huingia kwa namba ya simu na PIN. Wewe unachagua anachoweza kuona na kufanya."
+      },
+      {
+        "q": "Je, naweza kurekodi wateja wanaolipa baadaye?",
+        "a": "Ndiyo. Tumia Mkopo kwa mteja atakayelipa baadaye, au Wekeza kwa anayelipa kwa awamu. ProfitFlow hutunza salio analodaiwa kila mteja."
+      }
+    ]
+  },
+  "features": {
+    "title": "Vipengele",
+    "intro": "Kila kifurushi kina vipengele vyote vilivyo kwenye ukurasa huu.",
+    "groups": [
+      {
+        "title": "Mauzo",
+        "points": [
+          "Pokea taslimu, pesa kwa simu, benki, mkopo au Wekeza (malipo ya awamu).",
+          "Chapisha risiti au ihifadhi kama PDF.",
+          "Rejesha baadhi ya bidhaa au mauzo yote. Hisa na jumla hubadilika."
+        ]
+      },
+      {
+        "title": "Hisa",
+        "points": [
+          "Idadi ya bidhaa hupungua kila unapouza.",
+          "Weka kiwango cha chini cha kila bidhaa na upate taarifa.",
+          "Ingiza bidhaa nyingi kwa mara moja."
+        ]
+      },
+      {
+        "title": "Wateja na madeni",
+        "points": [
+          "Ona kila mteja amenunua nini na anadaiwa kiasi gani.",
+          "Rekodi malipo ya sehemu ya deni.",
+          "Fuatilia awamu za Wekeza hadi zilipwe zote."
+        ]
+      },
+      {
+        "title": "Matumizi",
+        "points": [
+          "Rekodi kodi, usafiri, mishahara na gharama nyingine kwa aina.",
+          "Matumizi hutolewa kwenye faida yako."
+        ]
+      },
+      {
+        "title": "Wasambazaji na manunuzi",
+        "points": [
+          "Rekodi unachonunua na unayemnunulia.",
+          "Ona unachodaiwa na kila msambazaji."
+        ]
+      },
+      {
+        "title": "Wafanyakazi",
+        "points": [
+          "Mpe kila mtu wadhifa: meneja, mtunza fedha, mtunza stoo au muuzaji.",
+          "Badilisha anachoweza kuona au kufanya mtu yeyote.",
+          "Ona mauzo ya kila mfanyakazi."
+        ]
+      },
+      {
+        "title": "Matawi",
+        "points": [
+          "Tenganisha mauzo na hisa za kila duka.",
+          "Badilisha tawi ndani ya akaunti moja."
+        ]
+      },
+      {
+        "title": "Ripoti na malengo",
+        "points": [
+          "Faida na hasara, mauzo, hisa, manunuzi na matumizi.",
+          "Chagua kipindi chochote.",
+          "Weka malengo ya mauzo na ufuatilie maendeleo."
+        ]
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Bei",
+    "intro": "Jaribu ProfitFlow bure kwa siku 14, bila taarifa za malipo. Kisha chagua muda wa kulipia.",
+    "plans": {
+      "monthly": {
+        "name": "Mwezi 1",
+        "note": "Lipa kila mwezi"
+      },
+      "quarterly": {
+        "name": "Miezi 3",
+        "note": "TSh 10,000 kwa mwezi"
+      },
+      "semiAnnual": {
+        "name": "Miezi 6",
+        "note": "Takriban TSh 8,333 kwa mwezi"
+      },
+      "annual": {
+        "name": "Miezi 12",
+        "note": "Takriban TSh 8,333 kwa mwezi"
+      }
+    },
+    "included": "Vifurushi vyote vina vipengele sawa. Unalipa kabla, na kifurushi hakijirudii chenyewe.",
+    "cta": "Anza kujaribu bure",
+    "faqTitle": "Maswali kuhusu malipo",
+    "faq": [
+      {
+        "q": "Nalipaje?",
+        "a": "Kwenye programu, fungua Zaidi, gusa kadi ya kifurushi chako, chagua kifurushi na ufuate hatua. Kifurushi huanza malipo yakithibitishwa."
+      },
+      {
+        "q": "Nini hutokea kifurushi kikiisha?",
+        "a": "Akaunti yako hufungwa hadi ulipe tena. Rekodi zako hazifutwi, na ukilipa tena unaendelea kutumia."
+      },
+      {
+        "q": "Je, naweza kubadilisha kifurushi?",
+        "a": "Ndiyo. Fungua kadi ya kifurushi kwenye programu, chagua kingine na ufuate hatua za malipo."
+      }
+    ]
+  },
+  "about": {
+    "title": "Kuhusu ProfitFlow",
+    "intro": "ProfitFlow ni programu ya usimamizi wa biashara kwa maduka na biashara za jumla.",
+    "paragraphs": [
+      "Wenye maduka wengi huandika mauzo, hisa na madeni kwenye daftari au Excel. Rekodi hupotea, hesabu ya bidhaa hukosewa, na kujua faida ya mwezi huchukua saa nyingi.",
+      "ProfitFlow huweka rekodi hizo mahali pamoja. Ukirekodi mauzo, hisa, salio la mteja na faida yako hubadilika kwa pamoja.",
+      "Huhitaji ujuzi wa uhasibu au teknolojia. Programu inapatikana kwa Kiswahili na Kiingereza."
+    ],
+    "contactLink": "Wasiliana nasi"
   }
 }

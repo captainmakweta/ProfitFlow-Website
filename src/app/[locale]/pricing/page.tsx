@@ -1,24 +1,15 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { PricingContentSection } from "@/components/sections/pricing-content-section";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "ProfitFlow Pricing",
-  description: "Affordable pricing for modern businesses. Start your free 14-day trial and choose the subscription plan that fits your business.",
-  alternates: { canonical: "/pricing" },
-  openGraph: {
-    title: "ProfitFlow Pricing",
-    description: "Affordable pricing for modern businesses. Start your free 14-day trial and choose the subscription plan that fits your business.",
-    url: "/pricing",
-    siteName: "ProfitFlow",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "ProfitFlow Pricing",
-    description: "Affordable pricing for modern businesses. Start your free 14-day trial and choose the subscription plan that fits your business.",
-  },
-};
+type PageProps = { params: Promise<{ locale: string }> };
 
-export default function PricingPage() {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  return pageMetadata((await params).locale, "pricing");
+}
+
+export default async function Page({ params }: PageProps) {
+  setRequestLocale((await params).locale);
   return <PricingContentSection />;
 }

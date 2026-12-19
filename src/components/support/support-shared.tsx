@@ -47,7 +47,7 @@ export function SupportSearch({ large = false }: { large?: boolean }) {
   const highlight = (text: string) => {
     const index = text.toLowerCase().indexOf(normalized);
     if (!normalized || index < 0) return text;
-    return <>{text.slice(0, index)}<mark className="rounded bg-indigo-100 text-inherit">{text.slice(index, index + normalized.length)}</mark>{text.slice(index + normalized.length)}</>;
+    return <>{text.slice(0, index)}<mark className="rounded bg-green-100 text-inherit">{text.slice(index, index + normalized.length)}</mark>{text.slice(index + normalized.length)}</>;
   };
 
   return (
@@ -68,8 +68,8 @@ export function SupportSearch({ large = false }: { large?: boolean }) {
           aria-controls={listboxId}
           aria-activedescendant={activeIndex >= 0 ? `${listboxId}-${activeIndex}` : undefined}
           className={cn(
-            "w-full rounded-2xl border border-[color:var(--border)] bg-white/90 py-3 pl-11 pr-20 text-sm text-[color:var(--foreground)] shadow-[var(--shadow-sm)] outline-none backdrop-blur-xl transition focus:border-[color:var(--primary)] focus:ring-4 focus:ring-indigo-100",
-            large && "rounded-3xl py-5 pl-16 pr-28 text-base shadow-[var(--shadow-lg)]",
+            "w-full rounded-2xl border border-[color:var(--border)] bg-white py-3 pl-11 pr-20 text-sm text-[color:var(--foreground)] shadow-[var(--shadow-sm)] outline-none transition focus:border-[color:var(--primary)] focus:ring-4 focus:ring-green-100",
+            large && "rounded-xl py-5 pl-16 pr-28 text-base",
           )}
         />
         <span className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-2">
@@ -79,9 +79,9 @@ export function SupportSearch({ large = false }: { large?: boolean }) {
       </form>
       <AnimatePresence>
       {query.trim() && (
-        <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} id={listboxId} role="listbox" className="absolute z-30 mt-2 w-full overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white p-2 shadow-[var(--shadow-lg)]">
+        <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} id={listboxId} role="listbox" className="absolute z-30 mt-2 w-full overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white p-2">
           {results.length ? results.map((result, index) => (
-            <Link id={`${listboxId}-${index}`} role="option" aria-selected={activeIndex === index} key={result.id} href={`/support/${result.categorySlug}`} className={cn("flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-left hover:bg-[color:var(--surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]", activeIndex === index && "bg-indigo-50")}>
+            <Link id={`${listboxId}-${index}`} role="option" aria-selected={activeIndex === index} key={result.id} href={`/support/${result.categorySlug}`} className={cn("flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-left hover:bg-[color:var(--surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]", activeIndex === index && "bg-green-50")}>
               <span className="min-w-0"><span className="block text-sm font-semibold">{highlight(result.title)}</span><span className="mt-1 block text-xs font-semibold text-[color:var(--primary)]">{result.category}</span><span className="mt-1 block truncate text-xs text-[color:var(--muted-foreground)]">{highlight(result.description)}</span></span>
               <ChevronRight size={16} className="text-[color:var(--primary)]" />
             </Link>
@@ -111,12 +111,12 @@ export function SupportSidebar() {
           {supportSections.map((section) => {
             const active = pathname === `/support/${section.slug}`;
             return (
-              <Link key={section.slug} href={`/support/${section.slug}`} aria-current={active ? "page" : undefined} className={cn("rounded-xl px-3 py-2.5 text-sm font-medium transition", active ? "bg-[color:var(--primary)] text-white shadow-md" : "text-[color:var(--muted-foreground)] hover:bg-indigo-50 hover:text-[color:var(--primary)]")}>
+              <Link key={section.slug} href={`/support/${section.slug}`} aria-current={active ? "page" : undefined} className={cn("rounded-xl px-3 py-2.5 text-sm font-medium transition", active ? "bg-[color:var(--primary)] text-white shadow-md" : "text-[color:var(--muted-foreground)] hover:bg-green-50 hover:text-[color:var(--primary)]")}>
                 {section.title}
               </Link>
             );
           })}
-          <Link href="/support/faq" aria-current={pathname === "/support/faq" ? "page" : undefined} className={cn("rounded-xl px-3 py-2.5 text-sm font-medium transition", pathname === "/support/faq" ? "bg-[color:var(--primary)] text-white shadow-md" : "text-[color:var(--muted-foreground)] hover:bg-indigo-50 hover:text-[color:var(--primary)]")}>FAQs</Link>
+          <Link href="/support/faq" aria-current={pathname === "/support/faq" ? "page" : undefined} className={cn("rounded-xl px-3 py-2.5 text-sm font-medium transition", pathname === "/support/faq" ? "bg-[color:var(--primary)] text-white shadow-md" : "text-[color:var(--muted-foreground)] hover:bg-green-50 hover:text-[color:var(--primary)]")}>FAQs</Link>
         </nav>
       </div>
     </aside>
@@ -146,7 +146,7 @@ export function SupportPageShell({ title, description, children, related = [], p
   const reduced = usePrefersReducedMotion();
   return (
     <div className="bg-[color:var(--background)]">
-      <section className="border-b border-[color:var(--border)] bg-gradient-to-b from-indigo-50/80 to-white px-4 py-12 sm:px-6 lg:px-8">
+      <section className="border-b border-[color:var(--border)] bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[var(--container-xl)]">
           <SupportBreadcrumbs current={title} />
           <div className="mt-7 grid gap-7 lg:grid-cols-[1fr_25rem] lg:items-end">
@@ -166,8 +166,8 @@ export function SupportPageShell({ title, description, children, related = [], p
             </div>
           </section>}
           <nav aria-label="Previous and next pages" className="my-8 grid gap-3 sm:grid-cols-2">
-            {previous ? <Link href={previous.href} className="rounded-2xl border border-[color:var(--border)] p-4 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"><span className="flex items-center gap-2 text-xs text-[color:var(--muted-foreground)]"><ArrowLeft size={14} />Previous</span><span className="mt-1 block font-bold">{previous.title}</span></Link> : <span />}
-            {next && <Link href={next.href} className="rounded-2xl border border-[color:var(--border)] p-4 text-right transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"><span className="flex items-center justify-end gap-2 text-xs text-[color:var(--muted-foreground)]">Next<ArrowRight size={14} /></span><span className="mt-1 block font-bold">{next.title}</span></Link>}
+            {previous ? <Link href={previous.href} className="rounded-2xl border border-[color:var(--border)] p-4 transition"><span className="flex items-center gap-2 text-xs text-[color:var(--muted-foreground)]"><ArrowLeft size={14} />Previous</span><span className="mt-1 block font-bold">{previous.title}</span></Link> : <span />}
+            {next && <Link href={next.href} className="rounded-2xl border border-[color:var(--border)] p-4 text-right transition"><span className="flex items-center justify-end gap-2 text-xs text-[color:var(--muted-foreground)]">Next<ArrowRight size={14} /></span><span className="mt-1 block font-bold">{next.title}</span></Link>}
           </nav>
           <Helpful />
         </div>

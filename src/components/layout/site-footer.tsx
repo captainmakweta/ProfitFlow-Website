@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { CONTACT_EMAILS } from "@/constants/site";
-import { footerNavigation, legalNavigation } from "@/constants/navigation";
+import { footerNavigation } from "@/constants/navigation";
 import { SOCIAL_URLS } from "@/constants/site";
 import { externalLinks } from "@/config/external-links";
 import { WebAppLink } from "@/components/ui/web-app-link";
@@ -59,7 +59,7 @@ export function SiteFooter() {
 
           {footerNavigation.map((group) => (
             <div key={group.titleKey}>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-100">
+              <h3 className="text-sm font-semibold text-slate-100">
                 {tFooter(group.titleKey)}
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
@@ -79,15 +79,8 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-slate-800 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 border-t border-slate-800 pt-6 text-sm text-slate-400">
           <p>{tFooter("copyright")}</p>
-          <div className="flex flex-wrap gap-4">
-            {legalNavigation.map((link) => (
-              <Link key={link.href} href={link.href} className="transition hover:text-white">
-                {t(link.labelKey)}
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

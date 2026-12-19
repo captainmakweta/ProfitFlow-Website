@@ -78,17 +78,17 @@ function GatewayActionCard({
   return (
     <article
       className={cn(
-        "group flex min-h-64 flex-col rounded-3xl border p-6 transition-[border-color,box-shadow,transform] duration-[var(--transition-base)] hover:-translate-y-1 sm:p-7",
+        "group flex min-h-64 flex-col rounded-xl border p-6 transition-[border-color,box-shadow,transform] duration-[var(--transition-base)] sm:p-7",
         primary
-          ? "border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-violet-50 shadow-[var(--shadow-md)] hover:border-indigo-300 hover:shadow-[var(--shadow-lg)]"
-          : "border-slate-200 bg-white shadow-[var(--shadow-sm)] hover:border-indigo-200 hover:shadow-[var(--shadow-md)]",
+          ? "border-green-200 bg-slate-50 hover:border-green-300"
+          : "border-slate-200 bg-white shadow-[var(--shadow-sm)] hover:border-green-200",
       )}
     >
       <span
         className={cn(
           "flex h-12 w-12 items-center justify-center rounded-2xl",
           primary
-            ? "bg-[color:var(--primary)] text-white shadow-lg shadow-indigo-200"
+            ? "bg-[color:var(--primary)] text-white shadow-lg shadow-green-200"
             : "bg-slate-100 text-[color:var(--primary)]",
         )}
       >
@@ -104,7 +104,7 @@ function GatewayActionCard({
         className={cn(
           "mt-auto inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 pt-3 pb-3 text-sm font-bold transition-[background-color,color,box-shadow,transform] duration-[var(--transition-base)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] focus-visible:ring-offset-2",
           primary
-            ? "bg-[color:var(--primary)] text-white shadow-lg hover:-translate-y-0.5 hover:bg-indigo-700"
+            ? "bg-[color:var(--primary)] text-white shadow-lg hover:bg-green-700"
             : "border border-slate-200 bg-white text-slate-900 hover:border-[color:var(--primary)] hover:text-[color:var(--primary)]",
         )}
       >
@@ -123,7 +123,7 @@ function SecurityPanel() {
   return (
     <aside
       aria-labelledby="security-heading"
-      className="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8"
+      className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8"
     >
       <div className="flex items-start gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white">
@@ -149,7 +149,7 @@ export function AuthGateway() {
     <section className="relative overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(circle_at_top,rgba(91,91,214,.14),transparent_62%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[32rem]"
       />
       <div className="relative mx-auto max-w-6xl">
         <header className="mx-auto max-w-2xl text-center">
@@ -180,7 +180,7 @@ export function AuthGateway() {
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.25fr_.75fr]">
           <section
             aria-labelledby="features-heading"
-            className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-sm)] sm:p-8"
+            className="rounded-xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-sm)] sm:p-8"
           >
             <h2 id="features-heading" className="text-xl font-bold text-slate-950">
               What you receive
@@ -206,7 +206,7 @@ export function AuthGateway() {
 
         <section
           aria-labelledby="help-heading"
-          className="mt-6 flex flex-col gap-5 rounded-3xl border border-slate-200 bg-slate-950 p-6 text-white shadow-[var(--shadow-lg)] sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          className="mt-6 flex flex-col gap-5 rounded-xl border border-slate-200 bg-slate-950 p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8"
         >
           <div>
             <h2 id="help-heading" className="text-xl font-bold">
@@ -220,7 +220,7 @@ export function AuthGateway() {
             <a
               href={externalLinks.supportEmail}
               aria-label="Email ProfitFlow support"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-slate-950 transition hover:bg-green-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
             >
               <Mail size={17} aria-hidden="true" />
               Contact Support
@@ -228,7 +228,7 @@ export function AuthGateway() {
             <a
               href={externalLinks.supportWhatsApp}
               aria-label="Contact ProfitFlow support on WhatsApp"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-5 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
             >
               <UserRound size={17} aria-hidden="true" />
               WhatsApp

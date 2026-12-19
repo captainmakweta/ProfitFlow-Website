@@ -19,7 +19,7 @@ export function SupportFaqPage() {
       <div className="relative">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[color:var(--muted-foreground)]" size={18} />
         <label htmlFor="faq-search" className="sr-only">Search frequently asked questions</label>
-        <input id="faq-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search FAQs..." className="w-full rounded-2xl border border-[color:var(--border)] bg-white py-3.5 pl-11 pr-4 text-sm outline-none focus:border-[color:var(--primary)] focus:ring-4 focus:ring-indigo-100" />
+        <input id="faq-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search FAQs..." className="w-full rounded-2xl border border-[color:var(--border)] bg-white py-3.5 pl-11 pr-4 text-sm outline-none focus:border-[color:var(--primary)] focus:ring-4 focus:ring-green-100" />
       </div>
       <div className="mt-4 flex flex-wrap gap-2" aria-label="FAQ categories">
         {categories.map((item) => <button key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`rounded-full px-4 py-2 text-xs font-bold transition ${category === item ? "bg-[color:var(--primary)] text-white" : "border border-[color:var(--border)] bg-white text-[color:var(--muted-foreground)] hover:text-[color:var(--primary)]"}`}>{item}</button>)}

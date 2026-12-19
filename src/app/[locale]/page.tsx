@@ -1,30 +1,28 @@
 import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeroSection } from "@/components/sections/hero-section";
-import { ProductShowcaseSection } from "@/components/sections/product-showcase-section";
-import { HomepageFeaturesGrid } from "@/components/sections/homepage-features-grid";
-import { WhyProfitFlowSection } from "@/components/sections/why-profitflow-section";
-import { TrustSecuritySection } from "@/components/sections/trust-security-section";
-import { HomepagePricingSection } from "@/components/sections/homepage-pricing-section";
-import { HomepageFAQSection } from "@/components/sections/homepage-faq-section";
-import { HomepageConversionCTASection } from "@/components/sections/homepage-conversion-cta-section";
+import { AppScreensSection } from "@/components/sections/app-screens-section";
+import { FaqList } from "@/components/sections/faq-list";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "ProfitFlow | Business Management Software",
-  description: "Manage sales, inventory, expenses, customers, employees, and business insights with ProfitFlow.",
-  alternates: { canonical: "/" },
-};
+type PageProps = { params: Promise<{ locale: string }> };
 
-export default function Home() {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  return pageMetadata((await params).locale, "home");
+}
+
+export default async function Home({ params }: PageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("home");
+
   return (
-    <div className="bg-white">
+    <>
       <HeroSection />
-      <ProductShowcaseSection />
-      <HomepageFeaturesGrid />
-      <WhyProfitFlowSection />
-      <TrustSecuritySection />
-      <HomepagePricingSection />
-      <HomepageFAQSection />
-      <HomepageConversionCTASection />
-    </div>
+      <AppScreensSection />
+      <div className="border-t border-[color:var(--border)]">
+        <FaqList title={t("faqTitle")} items={t.raw("faq")} />
+      </div>
+    </>
   );
 }

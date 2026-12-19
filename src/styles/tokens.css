@@ -7,9 +7,9 @@
   --border: #e2e8f0;
   --muted: #f8fafc;
   --muted-foreground: #64748b;
-  --primary: #5b5bd6;
+  --primary: #15803d;
   --primary-foreground: #ffffff;
-  --accent: #7c3aed;
+  --accent: #166534;
   --accent-foreground: #ffffff;
   --success: #10b981;
   --warning: #f59e0b;
@@ -90,9 +90,9 @@ html.dark {
   --border: #334155;
   --muted: #111827;
   --muted-foreground: #94a3b8;
-  --primary: #818cf8;
+  --primary: #4ade80;
   --primary-foreground: #020617;
-  --accent: #a78bfa;
+  --accent: #86efac;
   --accent-foreground: #020617;
   --success: #34d399;
   --warning: #fbbf24;

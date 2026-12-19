@@ -1,8 +1,20 @@
 {
   "metadata": {
-    "title": "ProfitFlow | Business Management Software",
-    "description": "ProfitFlow is a premium SaaS platform for retail, wholesale, supermarkets, pharmacies, restaurants, and growing businesses across Africa.",
-    "ogDescription": "Manage sales, inventory, expenses, customers, employees, and business insights with ProfitFlow."
+    "title": "ProfitFlow | Sales, stock and expenses for your shop",
+    "description": "ProfitFlow is an app for shops and wholesale businesses. Record sales, track stock, customer debts and expenses, and see your profit.",
+    "ogDescription": "Record sales, track stock, customer debts and expenses, and see your profit.",
+    "features": {
+      "title": "Features | ProfitFlow",
+      "description": "What ProfitFlow does: sales, stock, customers and debts, expenses, suppliers, employees, branches and reports."
+    },
+    "pricing": {
+      "title": "Pricing | ProfitFlow",
+      "description": "ProfitFlow costs TSh 10,000 a month, with a 14-day free trial. Every plan has the same features."
+    },
+    "about": {
+      "title": "About | ProfitFlow",
+      "description": "ProfitFlow is a business management app for shops and wholesale businesses."
+    }
   },
   "layout": {
     "skipToContent": "Skip to main content"
@@ -32,38 +44,184 @@
     "languageSwitcherLabel": "Select language"
   },
   "hero": {
-    "badge": "Premium operating software for ambitious teams",
-    "title": "Manage your business with confidence.",
-    "subtitle": "Track sales, inventory, expenses, customers, employees, reports and payments from one intelligent platform.",
-    "ctaTrial": "Start Free Trial",
-    "ctaDemo": "Watch Demo",
+    "title": "Know what you sold, what is in stock and what you earned.",
+    "subtitle": "ProfitFlow is an app for shops and wholesale businesses. Record sales, stock, customer debts and expenses on your phone or computer.",
+    "ctaTrial": "Start free trial",
     "ctaApk": "Download APK",
-    "trust1": "Real-time visibility",
-    "trust2": "Inventory control",
-    "trust3": "Payments & reports",
-    "statSalesToday": "Sales today",
-    "statStockAlerts": "Stock alerts",
-    "statGrowth": "Growth",
-    "workspaceTitle": "ProfitFlow Workspace",
-    "workspaceSubtitle": "Operations overview",
-    "live": "Live",
-    "revenueMonth": "Revenue this month",
-    "inventoryHealth": "Inventory health",
-    "lowStockRisk": "Low stock risk",
-    "pendingApprovals": "Pending approvals",
-    "insight247": "24/7 insight",
-    "secureOperations": "Secure operations",
-    "logoAlt": "ProfitFlow icon"
+    "apkNote": "14 days free, no payment details needed. Android app version {version}, {size}. On iPhone or a computer, use it in the browser.",
+    "screenAlt": "ProfitFlow Home screen showing sales, gross profit and expenses for the month"
   },
   "common": {
     "openingProfitFlow": "Opening ProfitFlow…"
   },
   "footer": {
-    "tagline": "Premium operating software for modern retail, wholesale, and growing businesses across Africa.",
+    "tagline": "Sales, stock, debts and expenses for shops and wholesale businesses.",
     "socialAriaLabel": "Social media",
     "product": "Product",
     "company": "Company",
     "legal": "Legal",
     "copyright": "© 2026 ProfitFlow. All rights reserved."
+  },
+  "home": {
+    "screensTitle": "What you see in the app",
+    "screens": {
+      "sales": {
+        "title": "Sales",
+        "text": "Every order, who has paid and who still owes you.",
+        "alt": "Sales screen listing paid, unpaid and refunded orders"
+      },
+      "stock": {
+        "title": "Stock",
+        "text": "What you have left, what it is worth and what is running low.",
+        "alt": "Stock screen listing products with quantities and prices"
+      },
+      "expenses": {
+        "title": "Expenses",
+        "text": "Rent, transport and other costs, taken off your profit.",
+        "alt": "Expenses screen listing transport and rent"
+      },
+      "reports": {
+        "title": "Reports",
+        "text": "Sales, gross profit, expenses and net profit for any period.",
+        "alt": "Reports screen showing sales, profit, stock value and activity"
+      }
+    },
+    "priceLine": "After the free trial, ProfitFlow costs TSh 10,000 a month.",
+    "priceLink": "See all prices",
+    "faqTitle": "Common questions",
+    "faq": [
+      {
+        "q": "Do I need a computer?",
+        "a": "No. You can run everything from an Android phone. You can also sign in from an iPhone, tablet or computer using the browser, and you will see the same records."
+      },
+      {
+        "q": "Do I need an internet connection?",
+        "a": "ProfitFlow works best with an internet connection, because your records are stored online and shared between your devices."
+      },
+      {
+        "q": "Can my employees use it?",
+        "a": "Yes. Each employee signs in with a phone number and PIN. You choose what each one can see and do."
+      },
+      {
+        "q": "Can I record customers who pay later?",
+        "a": "Yes. Use Credit for a customer who pays later, or Wekeza for one who pays in installments. ProfitFlow keeps the balance each customer owes."
+      }
+    ]
+  },
+  "features": {
+    "title": "Features",
+    "intro": "Every plan includes everything on this page.",
+    "groups": [
+      {
+        "title": "Sales",
+        "points": [
+          "Take cash, mobile money, bank transfer, credit or Wekeza (installments).",
+          "Print a receipt or save it as PDF.",
+          "Refund items or a whole sale. Stock and totals update."
+        ]
+      },
+      {
+        "title": "Stock",
+        "points": [
+          "Quantities go down with every sale.",
+          "Set a low-stock level for each product and get an alert.",
+          "Import many products at once."
+        ]
+      },
+      {
+        "title": "Customers and debts",
+        "points": [
+          "See what each customer bought and still owes.",
+          "Record part payments against a debt.",
+          "Follow Wekeza installments until they are paid off."
+        ]
+      },
+      {
+        "title": "Expenses",
+        "points": [
+          "Record rent, transport, wages and other costs by category.",
+          "Expenses are subtracted from your profit."
+        ]
+      },
+      {
+        "title": "Suppliers and purchases",
+        "points": [
+          "Record what you buy and from whom.",
+          "See what you still owe each supplier."
+        ]
+      },
+      {
+        "title": "Employees",
+        "points": [
+          "Give each person a role: manager, cashier, storekeeper or salesperson.",
+          "Change what any one person can see or do.",
+          "See sales by employee."
+        ]
+      },
+      {
+        "title": "Branches",
+        "points": [
+          "Keep sales and stock separate for each shop.",
+          "Switch between branches in one account."
+        ]
+      },
+      {
+        "title": "Reports and targets",
+        "points": [
+          "Profit and loss, sales, stock, purchases and expenses.",
+          "Choose any period.",
+          "Set sales targets and follow your progress."
+        ]
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Pricing",
+    "intro": "Try ProfitFlow free for 14 days, without payment details. Then choose how long to pay for.",
+    "plans": {
+      "monthly": {
+        "name": "1 month",
+        "note": "Pay month by month"
+      },
+      "quarterly": {
+        "name": "3 months",
+        "note": "TSh 10,000 a month"
+      },
+      "semiAnnual": {
+        "name": "6 months",
+        "note": "About TSh 8,333 a month"
+      },
+      "annual": {
+        "name": "12 months",
+        "note": "About TSh 8,333 a month"
+      }
+    },
+    "included": "All plans have the same features. Plans are paid in advance and do not renew by themselves.",
+    "cta": "Start free trial",
+    "faqTitle": "Questions about payment",
+    "faq": [
+      {
+        "q": "How do I pay?",
+        "a": "In the app, open More, tap your plan card, choose a plan and follow the steps. Your plan starts once the payment is confirmed."
+      },
+      {
+        "q": "What happens when my plan ends?",
+        "a": "Your account is locked until you pay again. Your records are not deleted, and paying again restores access."
+      },
+      {
+        "q": "Can I change to a different plan?",
+        "a": "Yes. Open your plan card in the app, choose another plan and follow the payment steps."
+      }
+    ]
+  },
+  "about": {
+    "title": "About ProfitFlow",
+    "intro": "ProfitFlow is a business management app for shops and wholesale businesses.",
+    "paragraphs": [
+      "Many shop owners keep sales, stock and debts in notebooks or spreadsheets. Records get lost, stock counts drift and it takes hours to work out the month's profit.",
+      "ProfitFlow keeps those records in one place. When you record a sale, the stock, the customer's balance and your profit are updated together.",
+      "You do not need accounting or technical experience to use it. The app is available in Swahili and English."
+    ],
+    "contactLink": "Contact us"
   }
 }
