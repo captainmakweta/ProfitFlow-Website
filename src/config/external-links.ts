@@ -34,8 +34,8 @@ export const externalLinks = Object.freeze({
   supportEmail: `mailto:${SUPPORT_EMAIL}`,
   supportWhatsApp: `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}`,
   googlePlay: "https://play.google.com/store/apps/details?id=com.profitflow.profitflow",
-  androidApk: "https://github.com/captainmakweta/ProfitFlow-Website/releases/download/android-v1.0.16/ProfitFlow-1.0.16.apk",
-  androidApkFileName: "ProfitFlow-1.0.16.apk",
-  androidApkVersion: "1.0.16",
+  androidApk: "https://github.com/captainmakweta/ProfitFlow-Website/releases/download/android-v1.0.17/ProfitFlow-1.0.17.apk",
+  androidApkFileName: "ProfitFlow-1.0.17.apk",
+  androidApkVersion: "1.0.17",
   androidApkSizeLabel: "134 MB",
 });
