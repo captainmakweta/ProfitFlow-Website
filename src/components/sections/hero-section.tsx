@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,22 @@ export function HeroSection() {
               {t("ctaApk")}
             </a>
           </div>
-          <p className="mt-4 text-sm text-[color:var(--muted-foreground)]">
+          {/* Official Google badge. The English picture has clear space built in, the Swahili one does not. */}
+          <a
+            href={externalLinks.googlePlay}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={locale === "sw" ? "mt-3 inline-block" : "-ml-3 mt-2 inline-block"}
+          >
+            <Image
+              src={`/assets/google-play-badge-${locale === "sw" ? "sw" : "en"}.png`}
+              alt={t("ctaGooglePlay")}
+              width={646}
+              height={250}
+              className={locale === "sw" ? "h-auto w-[176px]" : "h-auto w-[200px]"}
+            />
+          </a>
+          <p className="mt-2 text-sm text-[color:var(--muted-foreground)]">
             {t("apkNote", { version: externalLinks.androidApkVersion, size: externalLinks.androidApkSizeLabel })}
           </p>
         </div>
